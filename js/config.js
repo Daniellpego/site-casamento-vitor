@@ -15,6 +15,9 @@ window.SITE_CONFIG = {
     endereco: "Av. Fabiano Dias Vector, 17 - Chácara Santa Maria, Cambé - PR, 86189-000",
   },
 
+  // WhatsApp da assessoria (55 + DDD + número, só dígitos). Vazio = botão escondido.
+  whatsappAssessoria: "",
+
   // Lista de presentes no MyWishlist (pagamento por Pix ou cartão)
   listaPresentes: "https://app.mywishlist.co/vitorgazola/casamento-lais-e-vitor",
 

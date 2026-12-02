@@ -7,13 +7,11 @@
   var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
-  /* ---------- Abertura (convite no envelope) ---------- */
+  /* ---------- Abertura (convite de abas) ---------- */
   var intro = $("#intro");
-  var stage = $("#stage");
-  var envelope = $("#envelope");
-  var invite = $("#invite");
+  var cover = $("#cover");
+  var card = $("#invite");
   var comecou = false;
-  var aberto = false;
 
   function iniciar() {
     if (comecou) return;
@@ -24,30 +22,60 @@
   function marcarVisto() {
     try { sessionStorage.setItem("convite-aberto", "1"); } catch (e) {}
   }
-  function entrarSite() {
+  function entrarSite(destino) {
     marcarVisto();
     intro.classList.add("intro--gone");
     iniciar();
+    if (destino) {
+      var el = $(destino);
+      setTimeout(function () { el.scrollIntoView({ behavior: reduzido ? "auto" : "smooth" }); }, reduzido ? 0 : 450);
+    }
     setTimeout(function () { intro.remove(); }, 1000);
   }
-  function mostrarConvite() {
-    stage.classList.add("is-leaving");
-    intro.classList.add("is-invite");
-    invite.hidden = false;
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { invite.classList.add("is-in"); });
-    });
-    setTimeout(function () { stage.hidden = true; $("#inviteNames").focus({ preventScroll: true }); }, 700);
+
+  // Acorde suave de harpa (Web Audio, sem biblioteca)
+  var audioCtx = null;
+  function tocarAcorde() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = audioCtx || new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var agora = audioCtx.currentTime;
+      var master = audioCtx.createGain();
+      master.gain.value = 0.16;
+      master.connect(audioCtx.destination);
+      [261.63, 329.63, 392.0, 493.88, 587.33].forEach(function (freq, i) {
+        var t = agora + i * 0.11;
+        var osc = audioCtx.createOscillator();
+        var g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(0.35, t + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.06, t + 0.95);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 2.8);
+        osc.connect(g); g.connect(master);
+        osc.start(t); osc.stop(t + 3);
+      });
+    } catch (e) {}
   }
-  function abrirEnvelope() {
-    if (aberto) return;
-    aberto = true;
+
+  function abrirConvite() {
+    if (cover.classList.contains("is-opened")) return;
     marcarVisto();
-    if (reduzido) return mostrarConvite();
-    envelope.classList.add("is-breaking");
-    setTimeout(function () { envelope.classList.add("is-open"); }, 350);
-    setTimeout(function () { envelope.classList.add("is-card"); }, 1150);
-    setTimeout(mostrarConvite, 2700);
+    tocarAcorde();
+    cover.classList.add("is-opened");
+    card.classList.add("is-revealed");
+    intro.classList.add("is-invite");
+    setTimeout(function () { $("#inviteNames").focus({ preventScroll: true }); }, 1400);
+  }
+  function fecharConvite() {
+    cover.classList.remove("is-opened");
+    card.classList.remove("is-revealed");
+    intro.classList.remove("is-invite");
+    intro.scrollTop = 0;
+    setTimeout(function () { $("#envelope").focus({ preventScroll: true }); }, 300);
   }
 
   var jaAbriu = false;
@@ -57,12 +85,17 @@
     iniciar();
   } else {
     document.body.classList.add("no-scroll");
-    envelope.addEventListener("click", abrirEnvelope);
-    envelope.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirEnvelope(); }
-    });
-    $("#inviteEnter").addEventListener("click", entrarSite);
-    $("#introSkip").addEventListener("click", entrarSite);
+    cover.addEventListener("click", abrirConvite);
+    $("#introReplay").addEventListener("click", fecharConvite);
+    $("#inviteGifts").addEventListener("click", function () { entrarSite("#presentes"); });
+    $("#inviteLocal").addEventListener("click", function () { entrarSite("#cerimonia"); });
+    $("#inviteEnter").addEventListener("click", function () { entrarSite(); });
+    $("#introSkip").addEventListener("click", function () { entrarSite(); });
+    if (C.whatsappAssessoria) {
+      var wa = $("#inviteAssessoria");
+      wa.href = "https://wa.me/" + C.whatsappAssessoria + "?text=" + encodeURIComponent("Olá! Sou convidado(a) do casamento da Laís e do Vitor (24/04/2027).");
+      wa.hidden = false;
+    }
     document.addEventListener("keydown", function esc(e) {
       if (e.key === "Escape" && document.body.contains(intro)) { entrarSite(); document.removeEventListener("keydown", esc); }
     });

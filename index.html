@@ -17,7 +17,7 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -63,44 +63,124 @@
     </defs>
   </svg>
 
-  <!-- ABERTURA: CONVITE -->
+  <!-- ABERTURA: CONVITE DE ABAS -->
   <div class="intro" id="intro">
-    <img src="img/flores.svg" alt="" class="intro__deco intro__deco--a" aria-hidden="true">
-    <img src="img/flores.svg" alt="" class="intro__deco intro__deco--b" aria-hidden="true">
+    <div class="gate" id="gate">
 
-    <div class="stage" id="stage">
-      <div class="env" id="envelope" role="button" tabindex="0" aria-label="Abrir o convite de casamento de Laís e Vitor">
-        <div class="env__inside"></div>
-        <div class="env__card" aria-hidden="true">
-          <span class="env__card-kicker">Casamento</span>
-          <span class="env__card-names">Laís<em>&amp;</em>Vitor</span>
+      <!-- Interior do convite -->
+      <section class="card" id="invite" aria-labelledby="inviteNames">
+        <button class="card__replay" id="introReplay" type="button" aria-label="Fechar o convite e ver a abertura de novo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </button>
+
+        <svg class="card__lilies" viewBox="0 0 320 380" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="petalPink1" cx="35%" cy="45%" r="70%"><stop offset="0%" stop-color="#F6C8CE"/><stop offset="55%" stop-color="#EBA3AE"/><stop offset="100%" stop-color="#F8DCE0"/></radialGradient>
+            <radialGradient id="petalPink2" cx="45%" cy="50%" r="65%"><stop offset="0%" stop-color="#F9D5DA"/><stop offset="60%" stop-color="#E799A7"/><stop offset="100%" stop-color="#F4C7CE"/></radialGradient>
+            <linearGradient id="stemGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A8B59B"/><stop offset="100%" stop-color="#7B8E6E"/></linearGradient>
+          </defs>
+          <path d="M256 385 C248 330, 232 275, 224 215 C220 185, 224 155, 234 128" stroke="url(#stemGreen)" stroke-width="5.5" stroke-linecap="round" opacity="0.72"/>
+          <path d="M242 320 C256 285, 280 250, 315 232" stroke="url(#stemGreen)" stroke-width="4" stroke-linecap="round" opacity="0.62"/>
+          <path d="M248 332 C220 318, 196 322, 178 335" stroke="url(#stemGreen)" stroke-width="3.5" stroke-linecap="round" opacity="0.58"/>
+          <path d="M225 228 C192 194, 152 186, 128 198" stroke="url(#stemGreen)" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+          <path d="M246 312 C264 268, 294 236, 320 222 C298 256, 274 288, 250 322 Z" fill="#9CAE8E" opacity="0.52"/>
+          <path d="M236 266 C206 232, 174 218, 146 226 C176 238, 206 254, 232 280 Z" fill="#A6B799" opacity="0.48"/>
+          <g transform="translate(240, 122) rotate(-14)">
+            <path d="M0 0 C-18 -46, -6 -92, 14 -102 C30 -80, 32 -36, 10 0 Z" fill="url(#petalPink1)" opacity="0.88"/>
+            <path d="M4 2 C42 -36, 86 -42, 102 -20 C84 2, 44 16, 4 10 Z" fill="url(#petalPink2)" opacity="0.84"/>
+            <path d="M-2 6 C-46 -22, -88 -12, -98 14 C-74 28, -32 24, -2 12 Z" fill="url(#petalPink1)" opacity="0.88"/>
+            <path d="M-4 6 C-48 24, -76 62, -64 88 C-34 80, -6 46, 2 10 Z" fill="url(#petalPink2)" opacity="0.9"/>
+            <path d="M4 8 C34 36, 56 76, 38 98 C12 86, -4 50, -2 12 Z" fill="url(#petalPink1)" opacity="0.86"/>
+            <path d="M0 0 C-44 -48, -74 -48, -82 -26 C-60 -6, -28 6, 0 4 Z" fill="url(#petalPink2)" opacity="0.82"/>
+            <g fill="#A85566" opacity="0.52"><circle cx="-12" cy="-22" r="1.4"/><circle cx="-4" cy="-34" r="1.2"/><circle cx="6" cy="-26" r="1.3"/><circle cx="20" cy="-10" r="1.4"/><circle cx="32" cy="-14" r="1.1"/><circle cx="-26" cy="4" r="1.3"/><circle cx="-18" cy="18" r="1.4"/><circle cx="-26" cy="30" r="1.1"/><circle cx="14" cy="24" r="1.3"/><circle cx="8" cy="36" r="1.1"/><circle cx="24" cy="14" r="1.2"/></g>
+            <circle cx="0" cy="4" r="7" fill="#DCE2B6" opacity="0.7"/>
+            <path d="M0 4 Q-12 22 -18 32" stroke="#C5B98E" stroke-width="1.3" stroke-linecap="round"/><path d="M0 4 Q8 24 14 34" stroke="#C5B98E" stroke-width="1.3" stroke-linecap="round"/><path d="M0 4 Q22 10 34 14" stroke="#C5B98E" stroke-width="1.3" stroke-linecap="round"/>
+            <ellipse cx="-18" cy="32" rx="3.2" ry="1.8" transform="rotate(-30 -18 32)" fill="#B87E62"/><ellipse cx="14" cy="34" rx="3.2" ry="1.8" transform="rotate(28 14 34)" fill="#B87E62"/><ellipse cx="34" cy="14" rx="3.2" ry="1.8" transform="rotate(12 34 14)" fill="#B87E62"/>
+          </g>
+          <g transform="translate(178, 258) rotate(16)">
+            <path d="M0 0 C-18 -46, -4 -86, 16 -94 C30 -72, 28 -32, 8 0 Z" fill="url(#petalPink2)" opacity="0.88"/>
+            <path d="M4 2 C42 -32, 82 -34, 96 -12 C76 8, 38 18, 4 10 Z" fill="url(#petalPink1)" opacity="0.84"/>
+            <path d="M-2 6 C-44 -20, -82 -10, -90 14 C-68 28, -28 24, -2 12 Z" fill="url(#petalPink2)" opacity="0.88"/>
+            <path d="M-4 6 C-44 22, -68 58, -56 82 C-28 74, -4 44, 2 10 Z" fill="url(#petalPink1)" opacity="0.9"/>
+            <path d="M4 8 C32 34, 52 72, 34 92 C10 80, -4 46, -2 12 Z" fill="url(#petalPink2)" opacity="0.86"/>
+            <g fill="#A85566" opacity="0.52"><circle cx="-10" cy="-20" r="1.4"/><circle cx="2" cy="-30" r="1.2"/><circle cx="18" cy="-8" r="1.3"/><circle cx="-22" cy="6" r="1.3"/><circle cx="-14" cy="20" r="1.4"/><circle cx="12" cy="22" r="1.3"/><circle cx="20" cy="34" r="1.1"/><circle cx="-24" cy="30" r="1.1"/></g>
+            <circle cx="0" cy="4" r="6.5" fill="#DCE2B6" opacity="0.7"/>
+            <path d="M0 4 Q-10 20 -16 30" stroke="#C5B98E" stroke-width="1.2" stroke-linecap="round"/><path d="M0 4 Q10 22 16 30" stroke="#C5B98E" stroke-width="1.2" stroke-linecap="round"/>
+            <ellipse cx="-16" cy="30" rx="3" ry="1.6" transform="rotate(-24 -16 30)" fill="#B87E62"/><ellipse cx="16" cy="30" rx="3" ry="1.6" transform="rotate(24 16 30)" fill="#B87E62"/>
+          </g>
+        </svg>
+
+        <header class="card__mono stagger s1">
+          <div class="mono-lv">
+            <span class="mono-lv__l">L</span>
+            <span class="mono-lv__bar"></span>
+            <span class="mono-lv__v">V</span>
+            <span class="mono-lv__band"><span>LAÍS</span><em>&amp;</em><span>VITOR</span></span>
+          </div>
+          <p class="mono-lv__date">24.04.27</p>
+        </header>
+
+        <div class="card__main">
+          <p class="card__blessing stagger s2">Com a bênção de Deus</p>
+          <h2 class="card__names stagger s3" id="inviteNames" tabindex="-1">Laís e Vitor</h2>
+          <p class="card__invite stagger s4">Convidam para o seu casamento</p>
+          <div class="card__date stagger s4">
+            <span>2027</span>
+            <span class="card__day">24</span>
+            <span>Abril</span>
+          </div>
+          <p class="card__time stagger s4">Às 16h30</p>
         </div>
-        <div class="env__pocket">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 L50 62 L100 100" /></svg>
-        </div>
-        <div class="env__flap"></div>
-        <div class="env__seal" aria-hidden="true">
-          <svg class="sprig"><use href="#sprig"/></svg>
-          <svg class="wax"><use href="#seal"/></svg>
+
+        <nav class="card__actions stagger s5" aria-label="Ações do convite">
+          <button class="card__action" id="inviteGifts" type="button">
+            <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M52 22H42.6C44.5 20.1 45.5 17.5 44.8 14.9C44 11.9 41.3 10 38.2 10C34.8 10 33.1 12.6 32 15.2C30.9 12.6 29.2 10 25.8 10C22.7 10 20 11.9 19.2 14.9C18.5 17.5 19.5 20.1 21.4 22H12C9.8 22 8 23.8 8 26V31C8 32.1 8.9 33 10 33H29V22H35V33H54C55.1 33 56 32.1 56 31V26C56 23.8 54.2 22 52 22ZM25.8 14C27.5 14 28.4 15.9 29.3 18.8C25.5 18.8 22.8 18.2 23.1 16C23.3 14.8 24.4 14 25.8 14ZM38.2 14C39.6 14 40.7 14.8 40.9 16C41.2 18.2 38.5 18.8 34.7 18.8C35.6 15.9 36.5 14 38.2 14Z"/><path d="M12 37V52C12 54.2 13.8 56 16 56H29V37H12Z"/><path d="M35 37V56H48C50.2 56 52 54.2 52 52V37H35Z"/></svg>
+            <span>Lista de<br>presentes</span>
+          </button>
+          <button class="card__action" id="inviteLocal" type="button">
+            <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 8C20.4 8 11 17.4 11 29C11 43.2 28.8 56.2 30.8 57.6C31.5 58.1 32.5 58.1 33.2 57.6C35.2 56.2 53 43.2 53 29C53 17.4 43.6 8 32 8ZM32 36.5C27.6 36.5 24 32.9 24 28.5C24 24.1 27.6 20.5 32 20.5C36.4 20.5 40 24.1 40 28.5C40 32.9 36.4 36.5 32 36.5Z"/></svg>
+            <span>Local</span>
+          </button>
+          <a class="card__action" id="inviteAssessoria" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M47.4 42.1L40.3 39C38.6 38.3 36.6 38.8 35.4 40.2L32.8 43.3C27.5 40.6 23.4 36.5 20.7 31.2L23.8 28.6C25.2 27.4 25.7 25.4 25 23.7L21.9 16.6C21.1 14.7 19.1 13.7 17.1 14.2L11.8 15.5C9.8 16 8.5 17.9 8.7 20C10.5 38.6 25.4 53.5 44 55.3C46.1 55.5 48 54.2 48.5 52.2L49.8 46.9C50.3 44.9 49.3 42.9 47.4 42.1Z"/><path d="M35 16C42.2 16 48 21.8 48 29" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M35 23C38.3 23 41 25.7 41 29" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg>
+            <span>Fale com<br>Assessoria</span>
+          </a>
+        </nav>
+
+        <footer class="card__verse stagger s6">
+          <blockquote>“Assim, eles já não são dois, mas sim uma só carne. Portanto, o que Deus uniu, ninguém separe.”</blockquote>
+          <cite>Mateus 19:6</cite>
+          <button class="card__more" id="inviteEnter" type="button">Ver o site completo</button>
+        </footer>
+      </section>
+
+      <!-- Capa fechada: duas abas + selo -->
+      <div class="cover" id="cover">
+        <div class="flap flap--right"></div>
+        <div class="flap flap--left"></div>
+        <div class="seal-set">
+          <svg class="seal-set__sprig" viewBox="0 0 220 270" fill="none" aria-hidden="true">
+            <path d="M108 262 C106 220, 102 185, 92 152 C80 120, 62 96, 48 84" stroke="#8C836B" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M110 264 C112 215, 104 165, 98 118 C94 88, 92 65, 86 44" stroke="#6E4541" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M106 258 C116 212, 128 168, 146 112 C156 80, 166 52, 174 28" stroke="#8B7D6B" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M100 132 C84 102, 70 76, 56 54" stroke="#6E4541" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M102 142 C118 116, 134 94, 152 72" stroke="#6E4541" stroke-width="1.3" stroke-linecap="round"/>
+            <g opacity="0.92"><ellipse cx="164" cy="36" rx="7" ry="15" transform="rotate(22 164 36)" fill="#F3E5C2"/><ellipse cx="152" cy="52" rx="8" ry="16" transform="rotate(28 152 52)" fill="#F6E9C8"/><ellipse cx="172" cy="58" rx="7" ry="14" transform="rotate(-12 172 58)" fill="#EEDBBE"/><ellipse cx="144" cy="70" rx="9" ry="16" transform="rotate(34 144 70)" fill="#F5E7C4"/><ellipse cx="168" cy="76" rx="8" ry="15" transform="rotate(-18 168 76)" fill="#F3DFBC"/><ellipse cx="136" cy="90" rx="8" ry="15" transform="rotate(30 136 90)" fill="#F7EBD0"/><ellipse cx="158" cy="96" rx="8" ry="14" transform="rotate(-22 158 96)" fill="#EFE0BE"/><ellipse cx="122" cy="116" rx="9" ry="15" transform="rotate(38 122 116)" fill="#F4E8C6"/><ellipse cx="146" cy="126" rx="8" ry="14" transform="rotate(-24 146 126)" fill="#F6EAD0"/></g>
+            <g transform="translate(46, 86) rotate(-18)"><ellipse cx="-10" cy="-6" rx="13" ry="7" transform="rotate(-25 -10 -6)" fill="#F7DC6F"/><ellipse cx="-2" cy="-12" rx="12" ry="7" transform="rotate(15 -2 -12)" fill="#F4D03F"/><ellipse cx="8" cy="-8" rx="13" ry="7" transform="rotate(52 8 -8)" fill="#F9E076"/><ellipse cx="-12" cy="4" rx="12" ry="6.5" transform="rotate(-60 -12 4)" fill="#F5C963"/><ellipse cx="2" cy="2" rx="11" ry="6.5" transform="rotate(12 2 2)" fill="#F6D55C"/><circle cx="-1" cy="-3" r="4" fill="#D49A2A" opacity="0.8"/></g>
+            <g><ellipse cx="52" cy="48" rx="8" ry="6" transform="rotate(-18 52 48)" fill="#8C6759"/><ellipse cx="70" cy="41" rx="7.5" ry="5.5" transform="rotate(12 70 41)" fill="#A37A6B"/><ellipse cx="94" cy="46" rx="8.5" ry="6" transform="rotate(-8 94 46)" fill="#8A5F52"/><ellipse cx="112" cy="45" rx="9" ry="6.5" transform="rotate(14 112 45)" fill="#7B4E4A"/><ellipse cx="92" cy="68" rx="6.5" ry="6" fill="#A67E53"/><ellipse cx="136" cy="96" rx="7" ry="6" transform="rotate(16 136 96)" fill="#8D4E4F"/><ellipse cx="150" cy="108" rx="6.5" ry="5" transform="rotate(-12 150 108)" fill="#9D6B5F"/></g>
+            <path d="M111 215 C113 232, 117 248, 124 265" stroke="#5A453F" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M116 218 C119 230, 119 240, 115 248" stroke="#9B665D" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+          </svg>
+          <div class="seal-set__seal">
+            <svg class="seal-set__label" viewBox="0 0 164 164" aria-hidden="true">
+              <defs><path id="curveTextPath" d="M 24,82 A 58,58 0 0,0 130,115"/></defs>
+              <text><textPath href="#curveTextPath" startOffset="3%">clique para abrir</textPath></text>
+            </svg>
+            <button class="gold-seal" id="envelope" type="button" aria-label="Abrir o convite de casamento de Laís e Vitor"><span class="gold-seal__ring"></span></button>
+          </div>
         </div>
       </div>
-      <p class="intro__hint">Toque no selo para abrir</p>
     </div>
-
-    <article class="invite" id="invite" aria-labelledby="inviteNames" hidden>
-      <div class="invite__seal" aria-hidden="true">
-        <svg class="sprig"><use href="#sprig"/></svg>
-        <svg class="wax"><use href="#seal"/></svg>
-      </div>
-      <h2 class="invite__names" id="inviteNames" tabindex="-1">Laís <em>&amp;</em> Vitor</h2>
-      <p class="invite__kicker">convidam para o seu casamento</p>
-      <p class="invite__date">24 de abril de 2027<span>às 17 horas</span></p>
-      <p class="invite__place"><strong>Chácara Fênix</strong><span>Av. Fabiano Dias Vector, 17</span><span>Cambé · PR</span></p>
-      <div class="invite__actions">
-        <button class="btn btn--olive" id="inviteEnter" type="button">Ver todos os detalhes</button>
-      </div>
-    </article>
-
     <button class="intro__skip" id="introSkip" type="button">Pular</button>
   </div>
 
