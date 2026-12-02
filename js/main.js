@@ -82,7 +82,6 @@
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirEnvelope(); }
     });
     $("#inviteEnter").addEventListener("click", function () { entrarSite(); });
-    $("#inviteRsvp").addEventListener("click", function () { entrarSite("#rsvp"); });
     $("#introSkip").addEventListener("click", function () { entrarSite(); });
     document.addEventListener("keydown", function esc(e) {
       if (e.key === "Escape" && document.body.contains(intro)) { entrarSite(); document.removeEventListener("keydown", esc); }
@@ -92,7 +91,6 @@
   /* ---------- Navegação ---------- */
   var nav = $("#nav");
   var toggle = $("#navToggle");
-  var fab = $("#fab");
   var ultimoY = 0;
   function onScroll() {
     var y = window.scrollY;
@@ -100,8 +98,6 @@
     nav.classList.toggle("nav--hidden", y > 400 && y > ultimoY + 4 && !nav.classList.contains("nav--open"));
     if (y < ultimoY - 4) nav.classList.remove("nav--hidden");
     ultimoY = y;
-    var rsvp = $("#rsvp").getBoundingClientRect();
-    fab.classList.toggle("is-visible", y > window.innerHeight * 0.8 && (rsvp.top > window.innerHeight || rsvp.bottom < 0));
     atualizarTimeline();
   }
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -251,7 +247,6 @@
     document.body.appendChild(a); a.click(); a.remove();
   }
   $("#btnAgenda").addEventListener("click", salvarAgenda);
-  $("#rsvpAgenda").addEventListener("click", salvarAgenda);
 
   /* ---------- Galeria ---------- */
   if (C.fotos && C.fotos.length) {
@@ -319,108 +314,6 @@
   });
   btnMais.addEventListener("click", function () { mostrarTodos = true; renderPresentes(); });
   renderPresentes();
-
-  /* ---------- RSVP ---------- */
-  if (C.rsvp.prazo) {
-    var d = new Date(C.rsvp.prazo + "T12:00:00");
-    $("#rsvpPrazo").innerHTML = "Por favor, confirme até <strong>" +
-      d.toLocaleDateString("pt-BR", { day: "numeric", month: "long" }) +
-      "</strong>. Isso ajuda muito na organização.";
-  }
-
-  var tel = $("#telefone");
-  tel.addEventListener("input", function () {
-    var n = tel.value.replace(/\D/g, "").slice(0, 11);
-    var f = n;
-    if (n.length > 2) f = "(" + n.slice(0, 2) + ") " + n.slice(2);
-    if (n.length > 6) f = "(" + n.slice(0, 2) + ") " + n.slice(2, n.length - 4) + "-" + n.slice(-4);
-    tel.value = f;
-  });
-
-  var form = $("#rsvpForm");
-  var status = $("#rsvpStatus");
-  var btn = $("#rsvpSubmit");
-  function setStatus(msg, tipo) {
-    status.textContent = msg;
-    status.className = "form__status" + (tipo ? " form__status--" + tipo : "");
-  }
-  function invalido(el, ruim) {
-    el.classList.remove("is-invalid");
-    if (ruim) { void el.offsetWidth; el.classList.add("is-invalid"); }
-    return ruim;
-  }
-  [form.nome, form.telefone].forEach(function (el) {
-    el.addEventListener("input", function () { el.classList.remove("is-invalid"); });
-  });
-
-  function sucesso(nome, presenca) {
-    var primeiro = nome.split(" ")[0];
-    $("#rsvpDoneTitle").textContent = presenca === "Sim" ? "Até lá, " + primeiro + "!" : "Obrigado, " + primeiro + "!";
-    $("#rsvpDoneText").textContent = presenca === "Sim"
-      ? "Sua presença está confirmada. A Laís e o Vitor mal podem esperar pra celebrar com você."
-      : "Recebemos sua resposta. Vamos sentir sua falta, mas obrigado por avisar!";
-    $("#rsvpAgenda").hidden = presenca !== "Sim";
-    form.hidden = true;
-    $("#rsvpDone").hidden = false;
-    if (presenca === "Sim") confete(170, false);
-  }
-
-  function planoB(dados) {
-    if (!C.rsvp.whatsappReserva) return false;
-    var texto =
-      "*Confirmação de presença · Casamento Laís & Vitor*\n\n" +
-      "Nome: " + dados.nome + "\nTelefone: " + dados.telefone + "\nVai comparecer? " + dados.presenca +
-      (dados.mensagem ? "\n\nMensagem: " + dados.mensagem : "");
-    window.open("https://wa.me/" + C.rsvp.whatsappReserva + "?text=" + encodeURIComponent(texto), "_blank");
-    setStatus("Tivemos um problema no envio, então abrimos o WhatsApp dos noivos com sua confirmação pronta. É só tocar em enviar!", "ok");
-    return true;
-  }
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var dados = {
-      nome: form.nome.value.trim().replace(/\s+/g, " "),
-      telefone: form.telefone.value.trim(),
-      presenca: form.presenca.value,
-      mensagem: form.mensagem.value.trim(),
-      site: form.site.value,
-    };
-    if (invalido(form.nome, dados.nome.split(" ").length < 2)) { form.nome.focus(); return setStatus("Por favor, informe seu nome completo.", "erro"); }
-    if (invalido(form.telefone, dados.telefone.replace(/\D/g, "").length < 10)) { form.telefone.focus(); return setStatus("Confira o telefone com DDD.", "erro"); }
-
-    btn.disabled = true;
-    btn.classList.add("is-loading");
-    setStatus("");
-
-    fetch(C.rsvp.endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(dados),
-    })
-      .then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, status: r.status, j: j }; });
-      })
-      .then(function (res) {
-        if (res.ok) return sucesso(dados.nome, dados.presenca);
-        if (res.status === 400 && res.j.erro) return setStatus(res.j.erro, "erro");
-        if (!planoB(dados)) setStatus("Não conseguimos enviar agora. Tente de novo em instantes.", "erro");
-      })
-      .catch(function () {
-        if (!planoB(dados)) setStatus("Sem conexão no momento. Verifique sua internet e tente de novo.", "erro");
-      })
-      .finally(function () {
-        btn.disabled = false;
-        btn.classList.remove("is-loading");
-      });
-  });
-
-  $("#rsvpOutro").addEventListener("click", function () {
-    form.reset();
-    setStatus("");
-    $("#rsvpDone").hidden = true;
-    form.hidden = false;
-    form.nome.focus();
-  });
 
   /* ---------- Animações ao rolar ---------- */
   var timeline = $("#timeline");

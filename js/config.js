@@ -15,18 +15,6 @@ window.SITE_CONFIG = {
     endereco: "Av. Fabiano Dias Vector, 17 - Chácara Santa Maria, Cambé - PR, 86189-000",
   },
 
-  rsvp: {
-    // Data limite para confirmar, no formato "AAAA-MM-DD". Deixe "" enquanto não decidirem.
-    prazo: "",
-
-    // Para onde o formulário envia (função da Vercel que guarda no banco privado).
-    endpoint: "/api/rsvp",
-
-    // OPCIONAL: número dos noivos (55 + DDD + número, só dígitos). Se o servidor
-    // ficar fora do ar, o convidado consegue confirmar pelo WhatsApp como plano B.
-    whatsappReserva: "",
-  },
-
   // Lista de presentes no MyWishlist (pagamento por Pix ou cartão)
   listaPresentes: "https://app.mywishlist.co/vitorgazola/casamento-lais-e-vitor",
 

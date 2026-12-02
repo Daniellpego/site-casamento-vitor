@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Laís & Vitor · 24.04.2027</title>
-  <meta name="description" content="Casamento de Laís e Vitor, 24 de abril de 2027, na Chácara Fênix em Cambé - PR. Confirme sua presença e veja todos os detalhes.">
+  <meta name="description" content="Casamento de Laís e Vitor, 24 de abril de 2027, na Chácara Fênix em Cambé - PR. Veja todos os detalhes da festa.">
   <meta property="og:title" content="Laís & Vitor · 24.04.2027">
-  <meta property="og:description" content="Vamos casar! Confirme sua presença e veja os detalhes da festa.">
+  <meta property="og:description" content="Vamos casar! Abra o convite e veja os detalhes da festa.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://casamento-lais-e-vitor.vercel.app/">
   <meta property="og:image" content="https://casamento-lais-e-vitor.vercel.app/img/og-image.jpg">
@@ -97,10 +97,8 @@
       <p class="invite__kicker">convidam para o seu casamento</p>
       <p class="invite__date">24 de abril de 2027<span>às 17 horas</span></p>
       <p class="invite__place"><strong>Chácara Fênix</strong><span>Av. Fabiano Dias Vector, 17</span><span>Cambé · PR</span></p>
-      <p class="invite__rsvp">Favor confirmar presença</p>
       <div class="invite__actions">
-        <button class="btn btn--olive" id="inviteRsvp" type="button">Confirmar presença</button>
-        <button class="btn btn--outline" id="inviteEnter" type="button">Ver todos os detalhes</button>
+        <button class="btn btn--olive" id="inviteEnter" type="button">Ver todos os detalhes</button>
       </div>
     </article>
 
@@ -117,8 +115,7 @@
       <a href="#historia">Nossa história</a>
       <a href="#cerimonia">Cerimônia</a>
       <a href="#dicas">Dicas</a>
-      <a href="#presentes">Presentes</a>
-      <a href="#rsvp" class="nav__cta">Confirmar presença</a>
+      <a href="#presentes" class="nav__cta">Presentes</a>
     </nav>
   </header>
 
@@ -142,7 +139,7 @@
         <div><strong data-cd="seg">--</strong><span>seg</span></div>
       </div>
 
-      <a href="#rsvp" class="btn btn--light btn--shine">Confirmar presença</a>
+      <a href="#cerimonia" class="btn btn--light btn--shine">Ver detalhes</a>
     </div>
     <a href="#historia" class="hero__scroll" aria-label="Rolar para baixo"></a>
   </section>
@@ -340,69 +337,6 @@
     </div>
   </section>
 
-  <!-- RSVP -->
-  <section class="section section--rsvp" id="rsvp">
-    <div class="container container--narrow">
-      <p class="eyebrow" data-anim>RSVP</p>
-      <h2 class="title" data-anim>Confirme sua presença</h2>
-      <svg class="divider" viewBox="0 0 200 20" aria-hidden="true" data-anim><line class="divider__line divider__line--l" x1="18" y1="10" x2="86" y2="10"/><line class="divider__line divider__line--r" x1="114" y1="10" x2="182" y2="10"/><g class="divider__flower"><ellipse class="divider__pet" cx="100" cy="5.4" rx="3" ry="4.6"/><ellipse class="divider__pet" cx="100" cy="14.6" rx="3" ry="4.6"/><ellipse class="divider__pet" cx="95.4" cy="10" rx="4.6" ry="3"/><ellipse class="divider__pet" cx="104.6" cy="10" rx="4.6" ry="3"/><circle class="divider__ct" cx="100" cy="10" r="2.2"/></g></svg>
-      <p class="lead" id="rsvpPrazo" data-anim>Pedimos que confirme o quanto antes. Isso ajuda muito na organização.</p>
-
-      <div class="rsvp-card" data-anim>
-        <form class="form" id="rsvpForm" novalidate>
-          <div class="form__field">
-            <label for="nome">Nome completo</label>
-            <div class="input-icon">
-              <svg><use href="#i-user"/></svg>
-              <input type="text" id="nome" name="nome" autocomplete="name" required maxlength="120" placeholder="Como está no convite">
-            </div>
-          </div>
-          <div class="form__field">
-            <label for="telefone">Telefone / WhatsApp</label>
-            <div class="input-icon">
-              <svg><use href="#i-phone"/></svg>
-              <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="numeric" required placeholder="(43) 99999-9999">
-            </div>
-          </div>
-          <fieldset class="form__field">
-            <legend>Você vai?</legend>
-            <div class="choice">
-              <label class="choice__opt">
-                <input type="radio" name="presenca" value="Sim" checked>
-                <span><svg><use href="#i-check"/></svg>Sim, estarei lá!</span>
-              </label>
-              <label class="choice__opt choice__opt--no">
-                <input type="radio" name="presenca" value="Não">
-                <span><svg><use href="#i-x"/></svg>Não poderei ir</span>
-              </label>
-            </div>
-          </fieldset>
-          <div class="form__field">
-            <label for="mensagem">Mensagem para os noivos <small>(opcional)</small></label>
-            <textarea id="mensagem" name="mensagem" rows="4" maxlength="1500" placeholder="Deixe um recadinho carinhoso pra Laís e o Vitor"></textarea>
-          </div>
-          <input type="text" name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="form__hint">Cada convidado confirma o próprio nome. Se mais alguém da sua família foi convidado, é só enviar de novo com o nome da pessoa.</p>
-          <button type="submit" class="btn btn--olive btn--block btn--shine" id="rsvpSubmit">
-            <span class="btn__label">Enviar confirmação</span>
-            <span class="btn__spinner" aria-hidden="true"></span>
-          </button>
-          <p class="form__status" id="rsvpStatus" role="status"></p>
-        </form>
-
-        <div class="rsvp-done" id="rsvpDone" hidden>
-          <svg class="rsvp-done__check" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 21-23"/></svg>
-          <h3 id="rsvpDoneTitle"></h3>
-          <p id="rsvpDoneText"></p>
-          <div class="rsvp-done__actions">
-            <button class="btn btn--olive btn--icon" id="rsvpAgenda" type="button"><svg><use href="#i-cal-plus"/></svg>Salvar na agenda</button>
-            <a class="btn btn--outline btn--icon" href="#presentes"><svg><use href="#i-gift"/></svg>Ver presentes</a>
-          </div>
-          <button class="link-btn" id="rsvpOutro" type="button">Confirmar outra pessoa</button>
-        </div>
-      </div>
-    </div>
-  </section>
   </main>
 
   <!-- RODAPÉ -->
@@ -412,9 +346,6 @@
     <p>24 de abril de 2027 · Cambé, PR</p>
     <p class="footer__small">Feito com carinho pra quem faz parte da nossa história.</p>
   </footer>
-
-  <!-- Botão flutuante (celular) -->
-  <a href="#rsvp" class="fab" id="fab"><svg><use href="#i-heart"/></svg>Confirmar presença</a>
 
   <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
