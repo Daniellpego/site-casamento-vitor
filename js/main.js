@@ -6,22 +6,6 @@
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-  var brl0 = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
-
-  /* ---------- Letras do nome (animação) ---------- */
-  var idx = 0;
-  $$(".split").forEach(function (el) {
-    var txt = el.textContent;
-    el.textContent = "";
-    el.setAttribute("aria-hidden", "true");
-    Array.from(txt).forEach(function (ch) {
-      var s = document.createElement("span");
-      s.className = "ch";
-      s.textContent = ch;
-      s.style.setProperty("--i", idx++);
-      el.appendChild(s);
-    });
-  });
 
   /* ---------- Abertura (convite no envelope) ---------- */
   var intro = $("#intro");
@@ -30,24 +14,20 @@
   var invite = $("#invite");
   var comecou = false;
   var aberto = false;
+
   function iniciar() {
     if (comecou) return;
     comecou = true;
     document.body.classList.remove("no-scroll");
     document.documentElement.classList.add("is-ready");
-    iniciarPetalas();
   }
   function marcarVisto() {
     try { sessionStorage.setItem("convite-aberto", "1"); } catch (e) {}
   }
-  function entrarSite(destino) {
+  function entrarSite() {
     marcarVisto();
     intro.classList.add("intro--gone");
     iniciar();
-    if (destino) {
-      var alvoEl = $(destino);
-      setTimeout(function () { alvoEl.scrollIntoView({ behavior: reduzido ? "auto" : "smooth" }); }, reduzido ? 0 : 500);
-    }
     setTimeout(function () { intro.remove(); }, 1000);
   }
   function mostrarConvite() {
@@ -58,7 +38,6 @@
       requestAnimationFrame(function () { invite.classList.add("is-in"); });
     });
     setTimeout(function () { stage.hidden = true; $("#inviteNames").focus({ preventScroll: true }); }, 700);
-    if (!reduzido) setTimeout(function () { confete(90, true); }, 450);
   }
   function abrirEnvelope() {
     if (aberto) return;
@@ -70,6 +49,7 @@
     setTimeout(function () { envelope.classList.add("is-card"); }, 1150);
     setTimeout(mostrarConvite, 2700);
   }
+
   var jaAbriu = false;
   try { jaAbriu = sessionStorage.getItem("convite-aberto") === "1"; } catch (e) {}
   if (jaAbriu || location.hash.length > 1) {
@@ -81,8 +61,8 @@
     envelope.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirEnvelope(); }
     });
-    $("#inviteEnter").addEventListener("click", function () { entrarSite(); });
-    $("#introSkip").addEventListener("click", function () { entrarSite(); });
+    $("#inviteEnter").addEventListener("click", entrarSite);
+    $("#introSkip").addEventListener("click", entrarSite);
     document.addEventListener("keydown", function esc(e) {
       if (e.key === "Escape" && document.body.contains(intro)) { entrarSite(); document.removeEventListener("keydown", esc); }
     });
@@ -94,129 +74,46 @@
   var ultimoY = 0;
   function onScroll() {
     var y = window.scrollY;
-    nav.classList.toggle("nav--solid", y > 60);
-    nav.classList.toggle("nav--hidden", y > 400 && y > ultimoY + 4 && !nav.classList.contains("nav--open"));
-    if (y < ultimoY - 4) nav.classList.remove("nav--hidden");
+    nav.classList.toggle("nav--solid", y > 40);
+    if (!nav.classList.contains("nav--open")) {
+      if (y > 400 && y > ultimoY + 4) nav.classList.add("nav--hidden");
+      else if (y < ultimoY - 4) nav.classList.remove("nav--hidden");
+    }
     ultimoY = y;
-    atualizarTimeline();
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  function fecharMenu() {
+    nav.classList.remove("nav--open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Abrir menu");
+    document.body.classList.remove("no-scroll");
+  }
   toggle.addEventListener("click", function () {
     var open = nav.classList.toggle("nav--open");
     toggle.setAttribute("aria-expanded", open);
+    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
     document.body.classList.toggle("no-scroll", open);
   });
-  $$("#navMenu a").forEach(function (a) {
-    a.addEventListener("click", function () {
-      nav.classList.remove("nav--open");
-      toggle.setAttribute("aria-expanded", "false");
-      document.body.classList.remove("no-scroll");
-    });
-  });
+  $$("#navMenu a").forEach(function (a) { a.addEventListener("click", fecharMenu); });
 
   /* ---------- Contagem regressiva ---------- */
   var alvo = new Date(C.dataCasamento).getTime();
   var cd = {};
   $$("[data-cd]").forEach(function (el) { cd[el.dataset.cd] = el; });
   function pad(n) { return String(n).padStart(2, "0"); }
-  function setCd(el, v) {
-    if (el.textContent === String(v)) return;
-    el.textContent = v;
-    el.classList.remove("tick");
-    void el.offsetWidth;
-    el.classList.add("tick");
-  }
   function tick() {
     var diff = alvo - Date.now();
     if (diff <= 0) {
-      $("#countdown").innerHTML = '<p class="hero__date" style="letter-spacing:.1em">É hoje!</p>';
+      $("#countdown").innerHTML = '<p class="hero__date">É hoje!</p>';
       return;
     }
-    setCd(cd.dias, Math.floor(diff / 864e5));
-    setCd(cd.horas, pad(Math.floor(diff / 36e5) % 24));
-    setCd(cd.min, pad(Math.floor(diff / 6e4) % 60));
-    setCd(cd.seg, pad(Math.floor(diff / 1e3) % 60));
+    cd.dias.textContent = Math.floor(diff / 864e5);
+    cd.horas.textContent = pad(Math.floor(diff / 36e5) % 24);
+    cd.min.textContent = pad(Math.floor(diff / 6e4) % 60);
+    cd.seg.textContent = pad(Math.floor(diff / 1e3) % 60);
     setTimeout(tick, 1000);
   }
   tick();
-
-  /* ---------- Pétalas caindo ---------- */
-  function iniciarPetalas() {
-    var canvas = $("#petals");
-    if (!canvas || reduzido) return;
-    var ctx = canvas.getContext("2d");
-    var cores = ["#e07a5f", "#f2b134", "#e88aa0", "#9b7fc2", "#f4a259", "#faf6ee"];
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w, h, petalas = [], visivel = true;
-    function tamanho() {
-      w = canvas.clientWidth; h = canvas.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function nova(topo) {
-      return {
-        x: Math.random() * w, y: topo ? -20 : Math.random() * h,
-        r: 4 + Math.random() * 6, vy: 0.4 + Math.random() * 0.9, vx: -0.3 + Math.random() * 0.6,
-        rot: Math.random() * Math.PI, vr: -0.02 + Math.random() * 0.04, osc: Math.random() * 6.28,
-        cor: cores[(Math.random() * cores.length) | 0], a: 0.55 + Math.random() * 0.4,
-      };
-    }
-    tamanho();
-    var qtd = w < 600 ? 22 : 40;
-    for (var i = 0; i < qtd; i++) petalas.push(nova(false));
-    window.addEventListener("resize", tamanho);
-    new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; if (visivel) requestAnimationFrame(loop); }).observe(canvas);
-    function loop() {
-      if (!visivel) return;
-      ctx.clearRect(0, 0, w, h);
-      petalas.forEach(function (p, i) {
-        p.osc += 0.02; p.y += p.vy; p.x += p.vx + Math.sin(p.osc) * 0.5; p.rot += p.vr;
-        if (p.y > h + 20) petalas[i] = nova(true);
-        ctx.save();
-        ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.abs(Math.cos(p.osc)) * 0.6 + 0.4);
-        ctx.globalAlpha = p.a; ctx.fillStyle = p.cor;
-        ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
-      });
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-  }
-
-  /* ---------- Confete ---------- */
-  function confete(qtd, centro) {
-    if (reduzido) return;
-    var canvas = $("#confetti");
-    var ctx = canvas.getContext("2d");
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w = canvas.width = innerWidth * dpr, h = canvas.height = innerHeight * dpr;
-    var cores = ["#e07a5f", "#f2b134", "#e88aa0", "#9b7fc2", "#8a9a5b", "#faf6ee"];
-    var ps = [];
-    for (var i = 0; i < (qtd || 150); i++) {
-      var ang = centro ? Math.random() * Math.PI * 2 : -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
-      var vel = (centro ? 6 : 12) + Math.random() * (centro ? 8 : 10);
-      ps.push({
-        x: centro ? w / 2 : w * (0.2 + Math.random() * 0.6), y: centro ? h * 0.45 : h,
-        vx: Math.cos(ang) * vel * dpr, vy: Math.sin(ang) * vel * dpr,
-        s: (5 + Math.random() * 6) * dpr, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3,
-        cor: cores[(Math.random() * cores.length) | 0], forma: Math.random() > 0.5,
-      });
-    }
-    var t0 = performance.now();
-    (function loop(t) {
-      var vida = (t - t0) / 1000;
-      ctx.clearRect(0, 0, w, h);
-      ps.forEach(function (p) {
-        p.vy += 0.35 * dpr; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-        ctx.globalAlpha = Math.max(0, 1 - vida / 3.2); ctx.fillStyle = p.cor;
-        if (p.forma) ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
-        else { ctx.beginPath(); ctx.arc(0, 0, p.s / 2.4, 0, 6.28); ctx.fill(); }
-        ctx.restore();
-      });
-      if (vida < 3.3) requestAnimationFrame(loop); else ctx.clearRect(0, 0, w, h);
-    })(t0);
-  }
 
   /* ---------- Local / mapa / agenda ---------- */
   var busca = encodeURIComponent(C.local.nome + ", " + C.local.endereco);
@@ -224,7 +121,7 @@
   $("#btnMaps").href = "https://www.google.com/maps/search/?api=1&query=" + busca;
   $("#btnWaze").href = "https://waze.com/ul?q=" + encodeURIComponent(C.local.endereco) + "&navigate=yes";
 
-  function salvarAgenda() {
+  $("#btnAgenda").addEventListener("click", function () {
     var ini = new Date(C.dataCasamento);
     var fim = new Date(ini.getTime() + 7 * 36e5);
     function fmt(d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
@@ -236,17 +133,16 @@
       "DTSTART:" + fmt(ini),
       "DTEND:" + fmt(fim),
       "SUMMARY:Casamento Laís & Vitor",
-      "DESCRIPTION:Cerimônia às 17h. Chegue até as 16h30!",
+      "DESCRIPTION:Cerimônia às 17h. Chegue até as 16h30.",
       "LOCATION:" + C.local.nome + " - " + C.local.endereco.replace(/,/g, "\\,"),
-      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Amanhã é o casamento da Laís e do Vitor!", "END:VALARM",
+      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Amanhã é o casamento da Laís e do Vitor", "END:VALARM",
       "END:VEVENT", "END:VCALENDAR"
     ].join("\r\n");
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
     a.download = "casamento-lais-e-vitor.ics";
     document.body.appendChild(a); a.click(); a.remove();
-  }
-  $("#btnAgenda").addEventListener("click", salvarAgenda);
+  });
 
   /* ---------- Galeria ---------- */
   if (C.fotos && C.fotos.length) {
@@ -260,12 +156,6 @@
   }
 
   /* ---------- Presentes ---------- */
-  var CATS = {
-    casa: { nome: "Casa nova", icone: "i-home" },
-    lua: { nome: "Lua de mel", icone: "i-plane" },
-    divertidos: { nome: "Divertido", icone: "i-smile" },
-    livre: { nome: "Valor livre", icone: "i-coins" },
-  };
   var giftsEl = $("#gifts");
   var btnMais = $("#giftsMore");
   var filtro = "todos";
@@ -279,17 +169,12 @@
     a.target = "_blank";
     a.rel = "noopener";
     a.style.setProperty("--i", i);
-    var cat = CATS[p.categoria] || CATS.casa;
-    var cotas = p.total > p.cota ? Math.round(p.total / p.cota) : 1;
-    a.innerHTML =
-      '<div class="gift__img"><img loading="lazy" alt=""><span class="gift__tag"><svg><use href="#' + cat.icone + '"/></svg>' + cat.nome + "</span></div>" +
-      '<div class="gift__body"><h3></h3>' +
-      '<div class="gift__price"><span class="gift__cota">' + brl.format(p.cota) + (cotas > 1 ? "<small>/cota</small>" : "") + "</span>" +
-      (cotas > 1 ? '<span class="gift__total">' + cotas + " cotas · " + brl0.format(p.total) + "</span>" : "") + "</div>" +
-      '<span class="gift__cta">Quero presentear<svg><use href="#i-arrow"/></svg></span></div>';
+    var porCota = p.total > p.cota;
+    a.innerHTML = '<div class="gift__img"><img loading="lazy" alt=""></div><h3></h3><p class="gift__price"></p>';
     a.querySelector("img").src = p.img;
     a.querySelector("h3").textContent = p.titulo;
-    a.setAttribute("aria-label", "Presentear: " + p.titulo + ", " + brl.format(p.cota) + (cotas > 1 ? " por cota" : "") + " (abre o MyWishlist)");
+    a.querySelector(".gift__price").innerHTML = brl.format(p.cota) + (porCota ? "<small>por cota</small>" : "");
+    a.setAttribute("aria-label", p.titulo + ", " + brl.format(p.cota) + (porCota ? " por cota" : "") + ". Abre o MyWishlist.");
     return a;
   }
 
@@ -297,17 +182,17 @@
     var lista = PRESENTES.filter(function (p) { return filtro === "todos" || p.categoria === filtro; });
     var limite = mostrarTodos || filtro !== "todos" ? lista.length : C.presentesIniciais;
     giftsEl.innerHTML = "";
-    lista.slice(0, limite).forEach(function (p, i) { giftsEl.appendChild(cardPresente(p, i % 12)); });
+    lista.slice(0, limite).forEach(function (p, i) { giftsEl.appendChild(cardPresente(p, i % 8)); });
     btnMais.parentElement.hidden = lista.length <= limite;
-    btnMais.textContent = "Ver todos os " + lista.length + " presentes";
+    btnMais.textContent = "Ver todos os " + lista.length;
   }
-  $$("#giftFilters .chip").forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      filtro = chip.dataset.cat;
-      $$("#giftFilters .chip").forEach(function (c) {
-        var ativo = c === chip;
-        c.classList.toggle("is-active", ativo);
-        c.setAttribute("aria-pressed", ativo);
+  $$("#giftTabs .tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      filtro = tab.dataset.cat;
+      $$("#giftTabs .tab").forEach(function (t) {
+        var ativo = t === tab;
+        t.classList.toggle("is-active", ativo);
+        t.setAttribute("aria-pressed", ativo);
       });
       renderPresentes();
     });
@@ -315,33 +200,20 @@
   btnMais.addEventListener("click", function () { mostrarTodos = true; renderPresentes(); });
   renderPresentes();
 
-  /* ---------- Animações ao rolar ---------- */
-  var timeline = $("#timeline");
-  function atualizarTimeline() {
-    var r = timeline.getBoundingClientRect();
-    var p = (window.innerHeight * 0.7 - r.top) / r.height;
-    timeline.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(3));
-  }
-
-  // pequenos atrasos em sequência para itens lado a lado
-  $$(".cards, .event__info").forEach(function (grupo) {
-    $$("[data-anim]", grupo).forEach(function (el, i) { el.style.setProperty("--d", i * 0.12 + "s"); });
-  });
-
-  var alvos = $$("[data-anim], .timeline__item");
+  /* ---------- Revelar ao rolar ---------- */
+  var alvos = $$("[data-anim]");
   if ("IntersectionObserver" in window && !reduzido) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
       });
-    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     alvos.forEach(function (el) { io.observe(el); });
   } else {
     alvos.forEach(function (el) { el.classList.add("is-in"); });
   }
 
   // link ativo no menu
-  var secoes = $$("main section[id]");
   if ("IntersectionObserver" in window) {
     var ioNav = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -349,7 +221,7 @@
         $$("#navMenu a").forEach(function (a) { a.classList.toggle("is-current", a.getAttribute("href") === "#" + en.target.id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    secoes.forEach(function (s) { ioNav.observe(s); });
+    $$("main section[id]").forEach(function (s) { ioNav.observe(s); });
   }
 
   onScroll();

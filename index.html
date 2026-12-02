@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Laís & Vitor · 24.04.2027</title>
-  <meta name="description" content="Casamento de Laís e Vitor, 24 de abril de 2027, na Chácara Fênix em Cambé - PR. Veja todos os detalhes da festa.">
+  <meta name="description" content="Casamento de Laís e Vitor, 24 de abril de 2027, na Chácara Fênix em Cambé - PR.">
   <meta property="og:title" content="Laís & Vitor · 24.04.2027">
   <meta property="og:description" content="Vamos casar! Abra o convite e veja os detalhes da festa.">
   <meta property="og:type" content="website">
@@ -23,7 +23,6 @@
 </head>
 <body>
 
-  <!-- ÍCONES (sprite) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="mono" viewBox="0 0 200 200"><g fill="none" stroke="#8a9a5b" stroke-width="1.2"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="82" stroke-dasharray="2 4"/></g><ellipse cx="136.3" cy="177.9" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(210.0 136.3 177.9)"/><ellipse cx="152.9" cy="167.8" rx="8" ry="3.4" fill="#748450" transform="rotate(197.0 152.9 167.8)"/><ellipse cx="166.8" cy="154.1" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(184.0 166.8 154.1)"/><ellipse cx="177.3" cy="137.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(171.0 177.3 137.7)"/><ellipse cx="183.8" cy="119.3" rx="8" ry="3.4" fill="#748450" transform="rotate(158.0 183.8 119.3)"/><ellipse cx="186.0" cy="100.0" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(145.0 186.0 100.0)"/><ellipse cx="183.8" cy="80.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(132.0 183.8 80.7)"/><ellipse cx="177.3" cy="62.3" rx="8" ry="3.4" fill="#748450" transform="rotate(119.0 177.3 62.3)"/><ellipse cx="166.8" cy="45.9" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(106.0 166.8 45.9)"/><ellipse cx="63.7" cy="177.9" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(150.0 63.7 177.9)"/><ellipse cx="47.1" cy="167.8" rx="8" ry="3.4" fill="#748450" transform="rotate(163.0 47.1 167.8)"/><ellipse cx="33.2" cy="154.1" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(176.0 33.2 154.1)"/><ellipse cx="22.7" cy="137.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(189.0 22.7 137.7)"/><ellipse cx="16.2" cy="119.3" rx="8" ry="3.4" fill="#748450" transform="rotate(202.0 16.2 119.3)"/><ellipse cx="14.0" cy="100.0" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(215.0 14.0 100.0)"/><ellipse cx="16.2" cy="80.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(228.0 16.2 80.7)"/><ellipse cx="22.7" cy="62.3" rx="8" ry="3.4" fill="#748450" transform="rotate(241.0 22.7 62.3)"/><ellipse cx="33.2" cy="45.9" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(254.0 33.2 45.9)"/><circle cx="100" cy="186" r="5" fill="#e07a5f"/><circle cx="91" cy="184" r="3" fill="#f2b134"/><circle cx="109" cy="184" r="3" fill="#e88aa0"/><text x="50" y="124" font-family="Great Vibes, cursive" font-size="74" fill="currentColor">L</text><text x="101" y="112" font-family="Cormorant Garamond, serif" font-style="italic" font-size="26" text-anchor="middle" style="fill:var(--amp,#8a9a5b)">&amp;</text><text x="116" y="124" font-family="Great Vibes, cursive" font-size="74" fill="currentColor">V</text></symbol>
@@ -105,249 +104,213 @@
     <button class="intro__skip" id="introSkip" type="button">Pular</button>
   </div>
 
-  <!-- NAVEGAÇÃO -->
   <header class="nav" id="nav">
     <a href="#inicio" class="nav__logo" aria-label="Início">L<span>&</span>V</a>
-    <button class="nav__toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
-      <span></span><span></span><span></span>
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
+      <span></span><span></span>
     </button>
     <nav class="nav__menu" id="navMenu">
       <a href="#historia">Nossa história</a>
       <a href="#cerimonia">Cerimônia</a>
       <a href="#dicas">Dicas</a>
-      <a href="#presentes" class="nav__cta">Presentes</a>
+      <a href="#presentes">Presentes</a>
     </nav>
   </header>
 
   <main>
-  <!-- HERO -->
-  <section class="hero" id="inicio">
-    <canvas class="hero__petals" id="petals" aria-hidden="true"></canvas>
-    <img src="img/flores.svg" alt="" class="hero__flores hero__flores--top" aria-hidden="true">
-    <img src="img/flores.svg" alt="" class="hero__flores hero__flores--bottom" aria-hidden="true">
-    <div class="hero__content">
-      <svg class="hero__monograma" role="img" aria-label="Monograma L e V"><use href="#mono"/></svg>
-      <p class="hero__eyebrow">Vamos nos casar</p>
-      <h1 class="hero__title" aria-label="Laís e Vitor"><span class="split">Laís</span> <span class="hero__amp">&</span> <span class="split">Vitor</span></h1>
-      <p class="hero__date">24 · 04 · 2027</p>
-      <p class="hero__place">Chácara Fênix · Cambé, PR</p>
-
-      <div class="countdown" id="countdown">
-        <div><strong data-cd="dias">--</strong><span>dias</span></div>
-        <div><strong data-cd="horas">--</strong><span>horas</span></div>
-        <div><strong data-cd="min">--</strong><span>min</span></div>
-        <div><strong data-cd="seg">--</strong><span>seg</span></div>
+    <!-- INÍCIO -->
+    <section class="hero" id="inicio">
+      <img src="img/flores.svg" alt="" class="hero__flores hero__flores--top" aria-hidden="true">
+      <img src="img/flores.svg" alt="" class="hero__flores hero__flores--bottom" aria-hidden="true">
+      <div class="hero__content">
+        <svg class="hero__monograma" role="img" aria-label="Monograma L e V"><use href="#mono"/></svg>
+        <p class="hero__eyebrow">Vamos nos casar</p>
+        <h1 class="hero__title">Laís <span class="hero__amp">&amp;</span> Vitor</h1>
+        <p class="hero__date">24 · 04 · 2027</p>
+        <p class="hero__place">Chácara Fênix · Cambé, PR</p>
+        <div class="countdown" id="countdown" aria-label="Contagem regressiva">
+          <div><strong data-cd="dias">--</strong><span>dias</span></div>
+          <div><strong data-cd="horas">--</strong><span>horas</span></div>
+          <div><strong data-cd="min">--</strong><span>min</span></div>
+          <div><strong data-cd="seg">--</strong><span>seg</span></div>
+        </div>
+        <a href="#cerimonia" class="btn btn--ghost-light">Ver detalhes</a>
       </div>
+    </section>
 
-      <a href="#cerimonia" class="btn btn--light btn--shine">Ver detalhes</a>
-    </div>
-    <a href="#historia" class="hero__scroll" aria-label="Rolar para baixo"></a>
-  </section>
-
-  <!-- NOSSA HISTÓRIA -->
-  <section class="section" id="historia">
-    <div class="container">
-      <p class="eyebrow" data-anim>Desde 2017</p>
-      <h2 class="title" data-anim>Nossa história</h2>
-      <svg class="divider" viewBox="0 0 200 20" aria-hidden="true" data-anim><line class="divider__line divider__line--l" x1="18" y1="10" x2="86" y2="10"/><line class="divider__line divider__line--r" x1="114" y1="10" x2="182" y2="10"/><g class="divider__flower"><ellipse class="divider__pet" cx="100" cy="5.4" rx="3" ry="4.6"/><ellipse class="divider__pet" cx="100" cy="14.6" rx="3" ry="4.6"/><ellipse class="divider__pet" cx="95.4" cy="10" rx="4.6" ry="3"/><ellipse class="divider__pet" cx="104.6" cy="10" rx="4.6" ry="3"/><circle class="divider__ct" cx="100" cy="10" r="2.2"/></g></svg>
-      <p class="lead" data-anim>Teve colégio, primo cupido, um oceano no meio e uma cesta de boas-vindas. Senta que lá vem história.</p>
-
-      <ol class="timeline" id="timeline">
-        <li class="timeline__item">
-          <span class="timeline__date">2017</span>
-          <h3>Tudo começou no colégio</h3>
-          <p>A Laís estava no terceiro ano do ensino médio e o Vitor no primeiro. Ele queria muito puxar conversa com ela, mas não fazia ideia de como.</p>
-        </li>
-        <li class="timeline__item">
-          <span class="timeline__date">2017</span>
-          <h3>Uma ajudinha do primo</h3>
-          <p>O Vitor e o primo Gabriel foram a um encontro de jovens da igreja, e adivinha quem era a líder do Gabriel? A Laís. Os dois ficaram amigos e o Vitor finalmente achou o caminho pra chegar nela. Naquele ano ficou só na amizade.</p>
-        </li>
-        <li class="timeline__item">
-          <span class="timeline__date">08 · 12 · 2018</span>
-          <h3>O pedido de namoro</h3>
-          <p>Em 2018, com a Laís já fora do colégio, eles começaram a ficar. No dia 8 de dezembro, na casa do Daniel, o Vitor fez o pedido. Ela disse sim.</p>
-        </li>
-        <li class="timeline__item">
-          <span class="timeline__date">30 · 12 · 2019</span>
-          <h3>Um oceano no meio</h3>
-          <p>A Laís foi morar na Itália. A distância pesou, junto com outras coisas, e em fevereiro de 2020 eles terminaram. Ela lá, ele aqui, cada um seguindo a sua vida.</p>
-        </li>
-        <li class="timeline__item">
-          <span class="timeline__date">Novembro · 2020</span>
-          <h3>A cesta de boas-vindas</h3>
-          <p>A Laís voltou pro Brasil. O Daniel, sempre ele, avisou o Vitor, que mandou uma cesta de boas-vindas pra ela. A história recomeçou ali e desde então eles não se largaram mais.</p>
-        </li>
-        <li class="timeline__item timeline__item--destaque">
-          <span class="timeline__date">24 · 04 · 2027</span>
-          <h3>O grande dia</h3>
-          <p>E agora a gente quer você lá pra ver o próximo capítulo.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- GALERIA (aparece só quando houver fotos no config) -->
-  <section class="section section--sand" id="galeria" hidden>
-    <div class="container">
-      <p class="eyebrow" data-anim>Momentos</p>
-      <h2 class="title" data-anim>Galeria</h2>
-      <div class="gallery" id="gallery"></div>
-    </div>
-  </section>
-
-  <!-- CERIMÔNIA -->
-  <section class="section section--olive" id="cerimonia">
-    <img src="img/flores.svg" alt="" class="section__flores section__flores--left" aria-hidden="true">
-    <div class="container">
-      <p class="eyebrow eyebrow--light" data-anim>Cerimônia & Recepção</p>
-      <h2 class="title title--light" data-anim>Onde e quando</h2>
-      <svg class="divider divider--light" viewBox="0 0 200 20" aria-hidden="true" data-anim><line class="divider__line divider__line--l" x1="18" y1="10" x2="86" y2="10"/><line class="divider__line divider__line--r" x1="114" y1="10" x2="182" y2="10"/><g class="divider__flower"><ellipse class="divider__pet" cx="100" cy="5.4" rx="3" ry="4.6"/><ellipse class="divider__pet" cx="100" cy="14.6" rx="3" ry="4.6"/><ellipse class="divider__pet" cx="95.4" cy="10" rx="4.6" ry="3"/><ellipse class="divider__pet" cx="104.6" cy="10" rx="4.6" ry="3"/><circle class="divider__ct" cx="100" cy="10" r="2.2"/></g></svg>
-
-      <div class="event">
-        <div class="event__info">
-          <div class="event__item" data-anim>
-            <span class="event__icon"><svg><use href="#i-calendar"/></svg></span>
+    <!-- NOSSA HISTÓRIA -->
+    <section class="sec" id="historia">
+      <div class="wrap wrap--narrow">
+        <h2 class="sec-title" data-anim>Nossa história</h2>
+        <ol class="story">
+          <li data-anim>
+            <span class="story__date">2017</span>
             <div>
-              <span class="event__label">Data</span>
-              <p>Sábado, 24 de abril de 2027</p>
+              <h3>O colégio</h3>
+              <p>Ela no terceiro ano, ele no primeiro. O Vitor queria puxar conversa, mas não sabia como.</p>
+            </div>
+          </li>
+          <li data-anim>
+            <span class="story__date">2017</span>
+            <div>
+              <h3>O primo Gabriel</h3>
+              <p>Num encontro de jovens da igreja, a Laís era líder do Gabriel, primo do Vitor. Os dois ficaram amigos, e foi assim que o Vitor chegou nela. Naquele ano, ficou na amizade.</p>
+            </div>
+          </li>
+          <li data-anim>
+            <span class="story__date">08.12.2018</span>
+            <div>
+              <h3>O pedido</h3>
+              <p>Com a Laís já fora do colégio, os dois começaram a ficar. Em 8 de dezembro, na casa do Daniel, o Vitor pediu ela em namoro.</p>
+            </div>
+          </li>
+          <li data-anim>
+            <span class="story__date">30.12.2019</span>
+            <div>
+              <h3>A Itália</h3>
+              <p>A Laís foi morar na Itália. Pela distância e por outros motivos, terminaram em fevereiro de 2020, e cada um seguiu sua vida.</p>
+            </div>
+          </li>
+          <li data-anim>
+            <span class="story__date">Nov. 2020</span>
+            <div>
+              <h3>A cesta de boas-vindas</h3>
+              <p>Ela voltou ao Brasil. O Daniel avisou o Vitor, que mandou uma cesta de boas-vindas. A história recomeçou ali, e desde então eles estão juntos.</p>
+            </div>
+          </li>
+          <li class="story__last" data-anim>
+            <span class="story__date">24.04.2027</span>
+            <div>
+              <h3>O sim</h3>
+              <p>O próximo capítulo, com você lá.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- GALERIA (aparece só quando houver fotos no config) -->
+    <section class="sec sec--tint" id="galeria" hidden>
+      <div class="wrap">
+        <h2 class="sec-title" data-anim>Momentos</h2>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- CERIMÔNIA -->
+    <section class="sec sec--olive" id="cerimonia">
+      <div class="wrap">
+        <h2 class="sec-title" data-anim>Onde e quando</h2>
+        <div class="event">
+          <div data-anim>
+            <dl class="facts">
+              <div>
+                <dt>Data</dt>
+                <dd>Sábado, 24 de abril de 2027</dd>
+              </div>
+              <div>
+                <dt>Horário</dt>
+                <dd>17h <span class="facts__arrive">Chegue até as 16h30</span></dd>
+              </div>
+              <div>
+                <dt>Local</dt>
+                <dd>
+                  Chácara Fênix<br>
+                  <span class="facts__sub">Av. Fabiano Dias Vector, 17, Chácara Santa Maria, Cambé, PR</span>
+                  <span class="facts__note">Cerimônia e festa no mesmo lugar.</span>
+                </dd>
+              </div>
+            </dl>
+            <div class="event__links">
+              <a class="link-arrow" id="btnMaps" target="_blank" rel="noopener">Google Maps<svg><use href="#i-arrow"/></svg></a>
+              <a class="link-arrow" id="btnWaze" target="_blank" rel="noopener">Waze<svg><use href="#i-arrow"/></svg></a>
+              <button class="link-arrow" id="btnAgenda" type="button">Salvar na agenda<svg><use href="#i-cal-plus"/></svg></button>
             </div>
           </div>
-          <div class="event__item" data-anim>
-            <span class="event__icon"><svg><use href="#i-clock"/></svg></span>
+          <div class="event__map" data-anim>
+            <iframe id="mapa" title="Mapa da Chácara Fênix" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DICAS -->
+    <section class="sec" id="dicas">
+      <div class="wrap wrap--mid">
+        <h2 class="sec-title" data-anim>Para o dia</h2>
+        <ul class="tips">
+          <li class="tip" data-anim>
+            <svg><use href="#i-clock"/></svg>
             <div>
-              <span class="event__label">Horário</span>
-              <p>Cerimônia às <strong>17h</strong></p>
-              <p class="event__alert">Chegue até as 16h30</p>
+              <h3>Chegue cedo</h3>
+              <p>A cerimônia começa pontualmente às 17h.</p>
             </div>
-          </div>
-          <div class="event__item" data-anim>
-            <span class="event__icon"><svg><use href="#i-pin"/></svg></span>
+          </li>
+          <li class="tip" data-anim>
+            <svg><use href="#i-car"/></svg>
             <div>
-              <span class="event__label">Local</span>
-              <p><strong>Chácara Fênix</strong></p>
-              <p>Av. Fabiano Dias Vector, 17 · Chácara Santa Maria<br>Cambé · PR · 86189-000</p>
-              <p class="event__note">A cerimônia e a festa acontecem no mesmo lugar.</p>
+              <h3>Estacionamento</h3>
+              <p>A chácara tem estacionamento no local.</p>
             </div>
-          </div>
-          <div class="event__actions" data-anim>
-            <a class="btn btn--light btn--icon" id="btnMaps" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Google Maps</a>
-            <a class="btn btn--outline-light btn--icon" id="btnWaze" target="_blank" rel="noopener"><svg><use href="#i-nav"/></svg>Waze</a>
-            <button class="btn btn--outline-light btn--icon" id="btnAgenda" type="button"><svg><use href="#i-cal-plus"/></svg>Salvar na agenda</button>
-          </div>
-        </div>
-        <div class="event__map" data-anim>
-          <iframe id="mapa" title="Mapa da Chácara Fênix" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DICAS / TRAJE -->
-  <section class="section" id="dicas">
-    <div class="container">
-      <p class="eyebrow" data-anim>Pra aproveitar sem preocupação</p>
-      <h2 class="title" data-anim>Dicas para os convidados</h2>
-      <svg class="divider" viewBox="0 0 200 20" aria-hidden="true" data-anim><line class="divider__line divider__line--l" x1="18" y1="10" x2="86" y2="10"/><line class="divider__line divider__line--r" x1="114" y1="10" x2="182" y2="10"/><g class="divider__flower"><ellipse class="divider__pet" cx="100" cy="5.4" rx="3" ry="4.6"/><ellipse class="divider__pet" cx="100" cy="14.6" rx="3" ry="4.6"/><ellipse class="divider__pet" cx="95.4" cy="10" rx="4.6" ry="3"/><ellipse class="divider__pet" cx="104.6" cy="10" rx="4.6" ry="3"/><circle class="divider__ct" cx="100" cy="10" r="2.2"/></g></svg>
-
-      <div class="cards">
-        <div class="card" data-anim>
-          <div class="card__icon"><svg><use href="#i-clock"/></svg></div>
-          <h3>Chegue cedo</h3>
-          <p>A cerimônia começa pontualmente às 17h. Chegando até as 16h30 você garante um bom lugar e não perde nada.</p>
-        </div>
-        <div class="card" data-anim>
-          <div class="card__icon"><svg><use href="#i-car"/></svg></div>
-          <h3>Estacionamento</h3>
-          <p>A chácara tem estacionamento no local, então pode vir de carro tranquilo.</p>
-        </div>
-        <div class="card" data-anim>
-          <div class="card__icon"><svg><use href="#i-ticket"/></svg></div>
-          <h3>Convite individual</h3>
-          <p>Convidado não convida. Só entra quem estiver na lista, então pedimos que não leve acompanhantes que não foram convidados.</p>
-        </div>
-        <div class="card" data-anim>
-          <div class="card__icon"><svg><use href="#i-glass"/></svg></div>
-          <h3>Aproveite!</h3>
-          <p>Prepara o sapato confortável e a disposição. A gente quer ver todo mundo curtindo até o fim.</p>
-        </div>
-      </div>
-
-      <div class="dresscode" data-anim>
-        <div class="dresscode__head">
-          <span class="dresscode__icon"><svg><use href="#i-hanger"/></svg></span>
-          <h3 class="dresscode__title">Cores reservadas</h3>
-        </div>
-        <p class="dresscode__intro">Pra deixar o dia ainda mais bonito, pedimos um carinho com essas cores:</p>
-        <div class="dresscode__grid">
-          <div class="swatch">
-            <span class="swatch__color swatch__color--white"><svg class="swatch__no"><use href="#i-x"/></svg></span>
+          </li>
+          <li class="tip" data-anim>
+            <svg><use href="#i-ticket"/></svg>
             <div>
-              <strong>Branco e off-white</strong>
-              <p>Exclusivos da noiva.</p>
+              <h3>Convite individual</h3>
+              <p>Convidado não convida. Só entra quem está na lista.</p>
             </div>
-          </div>
-          <div class="swatch">
-            <span class="swatch__color swatch__color--grays"><svg class="swatch__no"><use href="#i-x"/></svg></span>
+          </li>
+          <li class="tip" data-anim>
+            <svg><use href="#i-glass"/></svg>
             <div>
-              <strong>Ternos cinza-claro e cinza-escuro</strong>
-              <p>Reservados aos padrinhos e aos pais.</p>
+              <h3>Aproveite</h3>
+              <p>Sapato confortável e disposição pra festa.</p>
             </div>
-          </div>
-          <div class="swatch">
-            <span class="swatch__color swatch__color--green"><svg class="swatch__no"><use href="#i-x"/></svg></span>
-            <div>
-              <strong>Tons de verde</strong>
-              <p>São a cor das madrinhas. Melhor deixar pra elas.</p>
-            </div>
-          </div>
+          </li>
+        </ul>
+
+        <div class="colors" data-anim>
+          <h3>Cores reservadas</h3>
+          <ul>
+            <li><span class="dot dot--white"></span><span><strong>Branco e off-white</strong>Exclusivos da noiva</span></li>
+            <li><span class="dot dot--gray"></span><span><strong>Ternos cinza-claro e cinza-escuro</strong>Padrinhos e pais</span></li>
+            <li><span class="dot dot--green"></span><span><strong>Tons de verde</strong>Madrinhas</span></li>
+          </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PRESENTES -->
-  <section class="section section--sand" id="presentes">
-    <img src="img/flores.svg" alt="" class="section__flores" aria-hidden="true">
-    <div class="container">
-      <p class="eyebrow" data-anim>Lista de presentes</p>
-      <h2 class="title" data-anim>Presenteie os noivos</h2>
-      <svg class="divider" viewBox="0 0 200 20" aria-hidden="true" data-anim><line class="divider__line divider__line--l" x1="18" y1="10" x2="86" y2="10"/><line class="divider__line divider__line--r" x1="114" y1="10" x2="182" y2="10"/><g class="divider__flower"><ellipse class="divider__pet" cx="100" cy="5.4" rx="3" ry="4.6"/><ellipse class="divider__pet" cx="100" cy="14.6" rx="3" ry="4.6"/><ellipse class="divider__pet" cx="95.4" cy="10" rx="4.6" ry="3"/><ellipse class="divider__pet" cx="104.6" cy="10" rx="4.6" ry="3"/><circle class="divider__ct" cx="100" cy="10" r="2.2"/></g></svg>
-      <p class="lead" data-anim>Mobiliar a casa, viajar na lua de mel, cuidar dos filhos de quatro patas e aprender a dividir o controle remoto. Escolha um presente, contribua com quantas cotas quiser e faça parte dessa história com a gente.</p>
+    <!-- PRESENTES -->
+    <section class="sec sec--tint" id="presentes">
+      <div class="wrap">
+        <h2 class="sec-title" data-anim>Presentes</h2>
+        <p class="sec-lead" data-anim>Escolha um presente e contribua com quantas cotas quiser. O pagamento é feito no MyWishlist, por Pix ou cartão.</p>
 
-      <div class="chips" id="giftFilters" data-anim>
-        <button class="chip is-active" data-cat="todos" type="button" aria-pressed="true"><svg><use href="#i-grid"/></svg>Todos</button>
-        <button class="chip" data-cat="casa" type="button" aria-pressed="false"><svg><use href="#i-home"/></svg>Casa nova</button>
-        <button class="chip" data-cat="lua" type="button" aria-pressed="false"><svg><use href="#i-plane"/></svg>Lua de mel</button>
-        <button class="chip" data-cat="divertidos" type="button" aria-pressed="false"><svg><use href="#i-smile"/></svg>Divertidos</button>
-        <button class="chip" data-cat="livre" type="button" aria-pressed="false"><svg><use href="#i-coins"/></svg>Valor livre</button>
+        <div class="tabs" id="giftTabs" role="group" aria-label="Filtrar presentes" data-anim>
+          <button class="tab is-active" data-cat="todos" type="button" aria-pressed="true">Todos</button>
+          <button class="tab" data-cat="casa" type="button" aria-pressed="false">Casa nova</button>
+          <button class="tab" data-cat="lua" type="button" aria-pressed="false">Lua de mel</button>
+          <button class="tab" data-cat="divertidos" type="button" aria-pressed="false">Divertidos</button>
+          <button class="tab" data-cat="livre" type="button" aria-pressed="false">Valor livre</button>
+        </div>
+
+        <div class="gifts" id="gifts"></div>
+
+        <div class="gifts__more">
+          <button class="btn btn--outline" id="giftsMore" type="button">Ver todos</button>
+        </div>
+        <p class="gifts__foot">
+          <a class="link-arrow link-arrow--dark" id="btnLista" target="_blank" rel="noopener">Abrir a lista no MyWishlist<svg><use href="#i-arrow"/></svg></a>
+        </p>
       </div>
-
-      <div class="gifts" id="gifts"></div>
-
-      <div class="gifts__more">
-        <button class="btn btn--outline" id="giftsMore" type="button">Ver todos os presentes</button>
-      </div>
-
-      <div class="gifts__extra" data-anim>
-        <span class="gifts__extra-icon"><svg><use href="#i-gift"/></svg></span>
-        <p>O pagamento é feito com segurança pelo <strong>MyWishlist</strong>, no Pix ou no cartão, e vai direto para os noivos. Lá você também pode deixar uma mensagem pra eles.</p>
-        <a class="btn btn--olive btn--icon" id="btnLista" target="_blank" rel="noopener">Abrir lista completa<svg><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-  </section>
-
+    </section>
   </main>
 
-  <!-- RODAPÉ -->
   <footer class="footer">
     <svg class="footer__monograma" aria-hidden="true"><use href="#mono"/></svg>
-    <p class="footer__names">Laís & Vitor</p>
-    <p>24 de abril de 2027 · Cambé, PR</p>
-    <p class="footer__small">Feito com carinho pra quem faz parte da nossa história.</p>
+    <p class="footer__names">Laís &amp; Vitor</p>
+    <p class="footer__date">24 de abril de 2027 · Cambé, PR</p>
   </footer>
-
-  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
   <script src="js/config.js"></script>
   <script src="js/presentes.js"></script>
