@@ -23,10 +23,13 @@
     });
   });
 
-  /* ---------- Abertura (envelope) ---------- */
+  /* ---------- Abertura (convite no envelope) ---------- */
   var intro = $("#intro");
+  var stage = $("#stage");
   var envelope = $("#envelope");
+  var invite = $("#invite");
   var comecou = false;
+  var aberto = false;
   function iniciar() {
     if (comecou) return;
     comecou = true;
@@ -34,17 +37,38 @@
     document.documentElement.classList.add("is-ready");
     iniciarPetalas();
   }
-  function abrirConvite(rapido) {
+  function marcarVisto() {
     try { sessionStorage.setItem("convite-aberto", "1"); } catch (e) {}
-    if (rapido) {
-      intro.classList.add("intro--gone");
-      iniciar();
-      return;
+  }
+  function entrarSite(destino) {
+    marcarVisto();
+    intro.classList.add("intro--gone");
+    iniciar();
+    if (destino) {
+      var alvoEl = $(destino);
+      setTimeout(function () { alvoEl.scrollIntoView({ behavior: reduzido ? "auto" : "smooth" }); }, reduzido ? 0 : 500);
     }
-    envelope.classList.add("is-open");
-    envelope.disabled = true;
-    setTimeout(function () { confete(80, true); }, 700);
-    setTimeout(function () { intro.classList.add("intro--gone"); iniciar(); }, 1700);
+    setTimeout(function () { intro.remove(); }, 1000);
+  }
+  function mostrarConvite() {
+    stage.classList.add("is-leaving");
+    intro.classList.add("is-invite");
+    invite.hidden = false;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { invite.classList.add("is-in"); });
+    });
+    setTimeout(function () { stage.hidden = true; $("#inviteNames").focus({ preventScroll: true }); }, 700);
+    if (!reduzido) setTimeout(function () { confete(90, true); }, 450);
+  }
+  function abrirEnvelope() {
+    if (aberto) return;
+    aberto = true;
+    marcarVisto();
+    if (reduzido) return mostrarConvite();
+    envelope.classList.add("is-breaking");
+    setTimeout(function () { envelope.classList.add("is-open"); }, 350);
+    setTimeout(function () { envelope.classList.add("is-card"); }, 1150);
+    setTimeout(mostrarConvite, 2700);
   }
   var jaAbriu = false;
   try { jaAbriu = sessionStorage.getItem("convite-aberto") === "1"; } catch (e) {}
@@ -53,10 +77,15 @@
     iniciar();
   } else {
     document.body.classList.add("no-scroll");
-    envelope.addEventListener("click", function () { abrirConvite(reduzido); });
-    $("#introSkip").addEventListener("click", function () { abrirConvite(true); });
+    envelope.addEventListener("click", abrirEnvelope);
+    envelope.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirEnvelope(); }
+    });
+    $("#inviteEnter").addEventListener("click", function () { entrarSite(); });
+    $("#inviteRsvp").addEventListener("click", function () { entrarSite("#rsvp"); });
+    $("#introSkip").addEventListener("click", function () { entrarSite(); });
     document.addEventListener("keydown", function esc(e) {
-      if (e.key === "Escape") { abrirConvite(true); document.removeEventListener("keydown", esc); }
+      if (e.key === "Escape" && document.body.contains(intro)) { entrarSite(); document.removeEventListener("keydown", esc); }
     });
   }
 
