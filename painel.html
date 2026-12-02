@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel dos noivos · Laís & Vitor</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="painel">
+
+  <!-- LOGIN -->
+  <section class="login" id="login">
+    <div class="login__box">
+      <p class="eyebrow">Área dos noivos</p>
+      <h1 class="title">Laís & Vitor</h1>
+      <p class="login__text">Digite a senha para ver as confirmações de presença.</p>
+      <form id="loginForm" class="form">
+        <div class="form__field">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn--olive btn--block" type="submit" id="loginBtn">Entrar</button>
+        <p class="form__status form__status--erro" id="loginErro" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- PAINEL -->
+  <section class="dash" id="dash" hidden>
+    <header class="dash__top">
+      <div>
+        <p class="eyebrow" style="text-align:left">Painel dos noivos</p>
+        <h1 class="dash__title">Confirmações de presença</h1>
+      </div>
+      <div class="dash__actions">
+        <button class="btn btn--outline" id="btnAtualizar" type="button">Atualizar</button>
+        <button class="btn btn--olive" id="btnCsv" type="button">Baixar planilha</button>
+        <button class="link-btn" id="btnSair" type="button">Sair</button>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat stat--sim"><strong id="stSim">0</strong><span>vão comparecer</span></div>
+      <div class="stat stat--nao"><strong id="stNao">0</strong><span>não poderão ir</span></div>
+      <div class="stat"><strong id="stTotal">0</strong><span>respostas</span></div>
+      <div class="stat"><strong id="stMsg">0</strong><span>mensagens</span></div>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="busca" placeholder="Buscar por nome ou telefone">
+      <div class="seg" id="segFiltro">
+        <button class="is-active" data-f="todos" type="button">Todos</button>
+        <button data-f="Sim" type="button">Vão</button>
+        <button data-f="Não" type="button">Não vão</button>
+      </div>
+    </div>
+
+    <p class="dash__empty" id="vazio" hidden>Nenhuma confirmação por aqui ainda.</p>
+    <ul class="lista" id="lista"></ul>
+    <p class="dash__updated" id="atualizado"></p>
+  </section>
+
+  <script src="js/painel.js"></script>
+</body>
+</html>

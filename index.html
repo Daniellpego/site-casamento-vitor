@@ -2,21 +2,71 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Laís & Vitor · 24.04.2027</title>
   <meta name="description" content="Casamento de Laís e Vitor, 24 de abril de 2027, na Chácara Fênix em Cambé - PR. Confirme sua presença e veja todos os detalhes.">
   <meta property="og:title" content="Laís & Vitor · 24.04.2027">
   <meta property="og:description" content="Vamos casar! Confirme sua presença e veja os detalhes da festa.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="img/og-image.jpg">
+  <meta property="og:url" content="https://casamento-lais-e-vitor.vercel.app/">
+  <meta property="og:image" content="https://casamento-lais-e-vitor.vercel.app/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#4a5530">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+
+  <!-- ÍCONES (sprite) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="mono" viewBox="0 0 200 200"><g fill="none" stroke="#8a9a5b" stroke-width="1.2"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="82" stroke-dasharray="2 4"/></g><ellipse cx="136.3" cy="177.9" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(210.0 136.3 177.9)"/><ellipse cx="152.9" cy="167.8" rx="8" ry="3.4" fill="#748450" transform="rotate(197.0 152.9 167.8)"/><ellipse cx="166.8" cy="154.1" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(184.0 166.8 154.1)"/><ellipse cx="177.3" cy="137.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(171.0 177.3 137.7)"/><ellipse cx="183.8" cy="119.3" rx="8" ry="3.4" fill="#748450" transform="rotate(158.0 183.8 119.3)"/><ellipse cx="186.0" cy="100.0" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(145.0 186.0 100.0)"/><ellipse cx="183.8" cy="80.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(132.0 183.8 80.7)"/><ellipse cx="177.3" cy="62.3" rx="8" ry="3.4" fill="#748450" transform="rotate(119.0 177.3 62.3)"/><ellipse cx="166.8" cy="45.9" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(106.0 166.8 45.9)"/><ellipse cx="63.7" cy="177.9" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(150.0 63.7 177.9)"/><ellipse cx="47.1" cy="167.8" rx="8" ry="3.4" fill="#748450" transform="rotate(163.0 47.1 167.8)"/><ellipse cx="33.2" cy="154.1" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(176.0 33.2 154.1)"/><ellipse cx="22.7" cy="137.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(189.0 22.7 137.7)"/><ellipse cx="16.2" cy="119.3" rx="8" ry="3.4" fill="#748450" transform="rotate(202.0 16.2 119.3)"/><ellipse cx="14.0" cy="100.0" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(215.0 14.0 100.0)"/><ellipse cx="16.2" cy="80.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(228.0 16.2 80.7)"/><ellipse cx="22.7" cy="62.3" rx="8" ry="3.4" fill="#748450" transform="rotate(241.0 22.7 62.3)"/><ellipse cx="33.2" cy="45.9" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(254.0 33.2 45.9)"/><circle cx="100" cy="186" r="5" fill="#e07a5f"/><circle cx="91" cy="184" r="3" fill="#f2b134"/><circle cx="109" cy="184" r="3" fill="#e88aa0"/><text x="50" y="124" font-family="Great Vibes, cursive" font-size="74" fill="currentColor">L</text><text x="101" y="112" font-family="Cormorant Garamond, serif" font-style="italic" font-size="26" text-anchor="middle" style="fill:var(--amp,#8a9a5b)">&amp;</text><text x="116" y="124" font-family="Great Vibes, cursive" font-size="74" fill="currentColor">V</text></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h14M3 16v-3l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 8l2 5v3"/><path d="M3 13h18"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M12 10.2c-.7-1-2.4-.9-2.4.5 0 1.2 2.4 2.6 2.4 2.6s2.4-1.4 2.4-2.6c0-1.4-1.7-1.5-2.4-.5z"/></symbol>
+      <symbol id="i-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h5l-.4 4.5a2.1 2.1 0 0 1-4.2 0z"/><path d="M8.5 9.6V18M6.5 21h4"/><path d="M13.6 4.2l4.9 1-1.2 4.4a2.1 2.1 0 0 1-4.1-.9z"/><path d="M15.2 11.3l-1.6 7.8M11.8 21.2l3.8.8"/><path d="M3 4.5 2 3.5M21.5 6l1.2-.6M12 1.5V.5"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M12 13.2c-.6-.9-2.1-.8-2.1.4 0 1 2.1 2.3 2.1 2.3s2.1-1.3 2.1-2.3c0-1.2-1.5-1.3-2.1-.4z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l7.5 3L14 21z"/></symbol>
+      <symbol id="i-cal-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 3.5 8 4.2C6 4.8 7 8 12 8zM12 8s1.5-4.5 4-3.8C18 4.8 17 8 12 8z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+      <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5 4 11l1.5-1.5 7 .5 4.5-4.5c1-1 2.6-1.2 3-.8.4.4.2 2-.8 3L14.7 12.3l.5 7L13.7 21l-2.5-6.5"/><path d="M6 17.5 3.5 20M8 19l-1.5 2"/></symbol>
+      <symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14.5s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/></symbol>
+      <symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5.5" ry="2.5"/><path d="M3.5 7v4c0 1.4 2.5 2.5 5.5 2.5M3.5 11v4c0 1.4 2.5 2.5 5.5 2.5"/><ellipse cx="15" cy="13" rx="5.5" ry="2.5"/><path d="M9.5 13v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+      <symbol id="i-hanger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6.5a2 2 0 1 1 2.6 1.9c-.4.1-.6.5-.6.9V10l8.6 6.1a1.5 1.5 0 0 1-.9 2.7H4.3a1.5 1.5 0 0 1-.9-2.7L12 10"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.2"/><path d="M11 17.8h2"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ABERTURA: ENVELOPE -->
+  <div class="intro" id="intro">
+    <p class="intro__to">Você recebeu um convite</p>
+    <button class="envelope" id="envelope" type="button" aria-label="Abrir convite">
+      <span class="envelope__back"></span>
+      <span class="envelope__letter">
+        <span class="envelope__letter-names">Laís <em>&</em> Vitor</span>
+        <span class="envelope__letter-date">24 · 04 · 2027</span>
+      </span>
+      <span class="envelope__front"></span>
+      <span class="envelope__flap"></span>
+      <span class="envelope__seal"><svg><use href="#mono"/></svg></span>
+    </button>
+    <p class="intro__hint">Toque no selo para abrir</p>
+    <button class="intro__skip" id="introSkip" type="button">Pular</button>
+  </div>
 
   <!-- NAVEGAÇÃO -->
   <header class="nav" id="nav">
@@ -33,25 +83,27 @@
     </nav>
   </header>
 
+  <main>
   <!-- HERO -->
   <section class="hero" id="inicio">
+    <canvas class="hero__petals" id="petals" aria-hidden="true"></canvas>
     <img src="img/flores.svg" alt="" class="hero__flores hero__flores--top" aria-hidden="true">
     <img src="img/flores.svg" alt="" class="hero__flores hero__flores--bottom" aria-hidden="true">
     <div class="hero__content">
-      <svg class="hero__monograma" viewBox="0 0 200 200" role="img" aria-label="Monograma L e V"><g fill="none" stroke="#8a9a5b" stroke-width="1.2"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="82" stroke-dasharray="2 4"/></g><ellipse cx="136.3" cy="177.9" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(210.0 136.3 177.9)"/><ellipse cx="152.9" cy="167.8" rx="8" ry="3.4" fill="#748450" transform="rotate(197.0 152.9 167.8)"/><ellipse cx="166.8" cy="154.1" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(184.0 166.8 154.1)"/><ellipse cx="177.3" cy="137.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(171.0 177.3 137.7)"/><ellipse cx="183.8" cy="119.3" rx="8" ry="3.4" fill="#748450" transform="rotate(158.0 183.8 119.3)"/><ellipse cx="186.0" cy="100.0" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(145.0 186.0 100.0)"/><ellipse cx="183.8" cy="80.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(132.0 183.8 80.7)"/><ellipse cx="177.3" cy="62.3" rx="8" ry="3.4" fill="#748450" transform="rotate(119.0 177.3 62.3)"/><ellipse cx="166.8" cy="45.9" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(106.0 166.8 45.9)"/><ellipse cx="63.7" cy="177.9" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(150.0 63.7 177.9)"/><ellipse cx="47.1" cy="167.8" rx="8" ry="3.4" fill="#748450" transform="rotate(163.0 47.1 167.8)"/><ellipse cx="33.2" cy="154.1" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(176.0 33.2 154.1)"/><ellipse cx="22.7" cy="137.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(189.0 22.7 137.7)"/><ellipse cx="16.2" cy="119.3" rx="8" ry="3.4" fill="#748450" transform="rotate(202.0 16.2 119.3)"/><ellipse cx="14.0" cy="100.0" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(215.0 14.0 100.0)"/><ellipse cx="16.2" cy="80.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(228.0 16.2 80.7)"/><ellipse cx="22.7" cy="62.3" rx="8" ry="3.4" fill="#748450" transform="rotate(241.0 22.7 62.3)"/><ellipse cx="33.2" cy="45.9" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(254.0 33.2 45.9)"/><circle cx="100" cy="186" r="5" fill="#e07a5f"/><circle cx="91" cy="184" r="3" fill="#f2b134"/><circle cx="109" cy="184" r="3" fill="#e88aa0"/><text class="mono-letter" x="50" y="124" font-family="Great Vibes, cursive" font-size="74">L</text><text class="mono-amp" x="101" y="112" font-family="Cormorant Garamond, serif" font-style="italic" font-size="26" text-anchor="middle">&amp;</text><text class="mono-letter" x="116" y="124" font-family="Great Vibes, cursive" font-size="74">V</text></svg>
+      <svg class="hero__monograma" role="img" aria-label="Monograma L e V"><use href="#mono"/></svg>
       <p class="hero__eyebrow">Vamos nos casar</p>
-      <h1 class="hero__title">Laís <span>&</span> Vitor</h1>
+      <h1 class="hero__title" aria-label="Laís e Vitor"><span class="split">Laís</span> <span class="hero__amp">&</span> <span class="split">Vitor</span></h1>
       <p class="hero__date">24 · 04 · 2027</p>
       <p class="hero__place">Chácara Fênix · Cambé, PR</p>
 
-      <div class="countdown" id="countdown" aria-live="polite">
+      <div class="countdown" id="countdown">
         <div><strong data-cd="dias">--</strong><span>dias</span></div>
         <div><strong data-cd="horas">--</strong><span>horas</span></div>
         <div><strong data-cd="min">--</strong><span>min</span></div>
         <div><strong data-cd="seg">--</strong><span>seg</span></div>
       </div>
 
-      <a href="#rsvp" class="btn btn--light">Confirmar presença</a>
+      <a href="#rsvp" class="btn btn--light btn--shine">Confirmar presença</a>
     </div>
     <a href="#historia" class="hero__scroll" aria-label="Rolar para baixo"></a>
   </section>
@@ -59,11 +111,12 @@
   <!-- NOSSA HISTÓRIA -->
   <section class="section" id="historia">
     <div class="container">
-      <p class="eyebrow">Desde 2017</p>
-      <h2 class="title">Nossa história</h2>
-      <p class="lead">Teve colégio, primo cupido, um oceano no meio e uma cesta de boas-vindas. Senta que lá vem história.</p>
+      <p class="eyebrow" data-anim>Desde 2017</p>
+      <h2 class="title" data-anim>Nossa história</h2>
+      <svg class="flourish" viewBox="0 0 240 24" aria-hidden="true" data-anim><path d="M2 12c30 0 40-10 60-10s25 18 58 10 30-10 58-10 30 10 60 10"/><circle cx="120" cy="12" r="3"/></svg>
+      <p class="lead" data-anim>Teve colégio, primo cupido, um oceano no meio e uma cesta de boas-vindas. Senta que lá vem história.</p>
 
-      <ol class="timeline">
+      <ol class="timeline" id="timeline">
         <li class="timeline__item">
           <span class="timeline__date">2017</span>
           <h3>Tudo começou no colégio</h3>
@@ -101,42 +154,53 @@
   <!-- GALERIA (aparece só quando houver fotos no config) -->
   <section class="section section--sand" id="galeria" hidden>
     <div class="container">
-      <p class="eyebrow">Momentos</p>
-      <h2 class="title">Galeria</h2>
+      <p class="eyebrow" data-anim>Momentos</p>
+      <h2 class="title" data-anim>Galeria</h2>
       <div class="gallery" id="gallery"></div>
     </div>
   </section>
 
   <!-- CERIMÔNIA -->
   <section class="section section--olive" id="cerimonia">
+    <img src="img/flores.svg" alt="" class="section__flores section__flores--left" aria-hidden="true">
     <div class="container">
-      <p class="eyebrow eyebrow--light">Cerimônia & Recepção</p>
-      <h2 class="title title--light">Onde e quando</h2>
+      <p class="eyebrow eyebrow--light" data-anim>Cerimônia & Recepção</p>
+      <h2 class="title title--light" data-anim>Onde e quando</h2>
+      <svg class="flourish flourish--light" viewBox="0 0 240 24" aria-hidden="true" data-anim><path d="M2 12c30 0 40-10 60-10s25 18 58 10 30-10 58-10 30 10 60 10"/><circle cx="120" cy="12" r="3"/></svg>
 
       <div class="event">
         <div class="event__info">
-          <div class="event__item">
-            <span class="event__label">Data</span>
-            <p>Sábado, 24 de abril de 2027</p>
+          <div class="event__item" data-anim>
+            <span class="event__icon"><svg><use href="#i-calendar"/></svg></span>
+            <div>
+              <span class="event__label">Data</span>
+              <p>Sábado, 24 de abril de 2027</p>
+            </div>
           </div>
-          <div class="event__item">
-            <span class="event__label">Horário</span>
-            <p>Cerimônia às <strong>17h</strong></p>
-            <p class="event__alert">Chegue até as 16h30</p>
+          <div class="event__item" data-anim>
+            <span class="event__icon"><svg><use href="#i-clock"/></svg></span>
+            <div>
+              <span class="event__label">Horário</span>
+              <p>Cerimônia às <strong>17h</strong></p>
+              <p class="event__alert">Chegue até as 16h30</p>
+            </div>
           </div>
-          <div class="event__item">
-            <span class="event__label">Local</span>
-            <p><strong>Chácara Fênix</strong></p>
-            <p>Av. Fabiano Dias Vector, 17 · Chácara Santa Maria<br>Cambé · PR · 86189-000</p>
-            <p class="event__note">A cerimônia e a festa acontecem no mesmo lugar.</p>
+          <div class="event__item" data-anim>
+            <span class="event__icon"><svg><use href="#i-pin"/></svg></span>
+            <div>
+              <span class="event__label">Local</span>
+              <p><strong>Chácara Fênix</strong></p>
+              <p>Av. Fabiano Dias Vector, 17 · Chácara Santa Maria<br>Cambé · PR · 86189-000</p>
+              <p class="event__note">A cerimônia e a festa acontecem no mesmo lugar.</p>
+            </div>
           </div>
-          <div class="event__actions">
-            <a class="btn btn--light" id="btnMaps" target="_blank" rel="noopener">Abrir no Google Maps</a>
-            <a class="btn btn--outline-light" id="btnWaze" target="_blank" rel="noopener">Abrir no Waze</a>
-            <button class="btn btn--outline-light" id="btnAgenda" type="button">Salvar na agenda</button>
+          <div class="event__actions" data-anim>
+            <a class="btn btn--light btn--icon" id="btnMaps" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Google Maps</a>
+            <a class="btn btn--outline-light btn--icon" id="btnWaze" target="_blank" rel="noopener"><svg><use href="#i-nav"/></svg>Waze</a>
+            <button class="btn btn--outline-light btn--icon" id="btnAgenda" type="button"><svg><use href="#i-cal-plus"/></svg>Salvar na agenda</button>
           </div>
         </div>
-        <div class="event__map">
+        <div class="event__map" data-anim>
           <iframe id="mapa" title="Mapa da Chácara Fênix" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
@@ -146,34 +210,38 @@
   <!-- DICAS / TRAJE -->
   <section class="section" id="dicas">
     <div class="container">
-      <p class="eyebrow">Pra aproveitar sem preocupação</p>
-      <h2 class="title">Dicas para os convidados</h2>
+      <p class="eyebrow" data-anim>Pra aproveitar sem preocupação</p>
+      <h2 class="title" data-anim>Dicas para os convidados</h2>
+      <svg class="flourish" viewBox="0 0 240 24" aria-hidden="true" data-anim><path d="M2 12c30 0 40-10 60-10s25 18 58 10 30-10 58-10 30 10 60 10"/><circle cx="120" cy="12" r="3"/></svg>
 
       <div class="cards">
-        <div class="card">
-          <div class="card__icon" aria-hidden="true">🕓</div>
+        <div class="card" data-anim>
+          <div class="card__icon"><svg><use href="#i-clock"/></svg></div>
           <h3>Chegue cedo</h3>
           <p>A cerimônia começa pontualmente às 17h. Chegando até as 16h30 você garante um bom lugar e não perde nada.</p>
         </div>
-        <div class="card">
-          <div class="card__icon" aria-hidden="true">🚗</div>
+        <div class="card" data-anim>
+          <div class="card__icon"><svg><use href="#i-car"/></svg></div>
           <h3>Estacionamento</h3>
           <p>A chácara tem estacionamento no local, então pode vir de carro tranquilo.</p>
         </div>
-        <div class="card">
-          <div class="card__icon" aria-hidden="true">💌</div>
+        <div class="card" data-anim>
+          <div class="card__icon"><svg><use href="#i-ticket"/></svg></div>
           <h3>Convite individual</h3>
           <p>Convidado não convida. Só entra quem estiver na lista, então pedimos que não leve acompanhantes que não foram convidados.</p>
         </div>
-        <div class="card">
-          <div class="card__icon" aria-hidden="true">🎉</div>
+        <div class="card" data-anim>
+          <div class="card__icon"><svg><use href="#i-glass"/></svg></div>
           <h3>Aproveite!</h3>
           <p>Prepara o sapato confortável e a disposição. A gente quer ver todo mundo curtindo até o fim.</p>
         </div>
       </div>
 
-      <div class="dresscode">
-        <h3 class="dresscode__title">Cores reservadas</h3>
+      <div class="dresscode" data-anim>
+        <div class="dresscode__head">
+          <span class="dresscode__icon"><svg><use href="#i-hanger"/></svg></span>
+          <h3 class="dresscode__title">Cores reservadas</h3>
+        </div>
         <p class="dresscode__intro">Pra deixar o dia ainda mais bonito, pedimos um carinho com essas cores:</p>
         <div class="dresscode__grid">
           <div class="swatch">
@@ -206,86 +274,113 @@
   <section class="section section--sand" id="presentes">
     <img src="img/flores.svg" alt="" class="section__flores" aria-hidden="true">
     <div class="container">
-      <p class="eyebrow">Lista de presentes</p>
-      <h2 class="title">Presenteie os noivos</h2>
-      <p class="lead">A sua presença já é o melhor presente. Mas se quiser mimar a gente, escolha uma cota abaixo. O valor cai direto no Pix dos noivos.</p>
+      <p class="eyebrow" data-anim>Lista de presentes</p>
+      <h2 class="title" data-anim>Presenteie os noivos</h2>
+      <svg class="flourish" viewBox="0 0 240 24" aria-hidden="true" data-anim><path d="M2 12c30 0 40-10 60-10s25 18 58 10 30-10 58-10 30 10 60 10"/><circle cx="120" cy="12" r="3"/></svg>
+      <p class="lead" data-anim>Mobiliar a casa, viajar na lua de mel, cuidar dos filhos de quatro patas e aprender a dividir o controle remoto. Escolha um presente, contribua com quantas cotas quiser e faça parte dessa história com a gente.</p>
+
+      <div class="chips" id="giftFilters" data-anim>
+        <button class="chip is-active" data-cat="todos" type="button" aria-pressed="true"><svg><use href="#i-grid"/></svg>Todos</button>
+        <button class="chip" data-cat="casa" type="button" aria-pressed="false"><svg><use href="#i-home"/></svg>Casa nova</button>
+        <button class="chip" data-cat="lua" type="button" aria-pressed="false"><svg><use href="#i-plane"/></svg>Lua de mel</button>
+        <button class="chip" data-cat="divertidos" type="button" aria-pressed="false"><svg><use href="#i-smile"/></svg>Divertidos</button>
+        <button class="chip" data-cat="livre" type="button" aria-pressed="false"><svg><use href="#i-coins"/></svg>Valor livre</button>
+      </div>
 
       <div class="gifts" id="gifts"></div>
 
-      <div class="gifts__extra">
-        <p>Prefere escolher um presente na nossa lista?</p>
-        <a class="btn btn--olive" id="btnLista" target="_blank" rel="noopener">Ver lista de presentes</a>
+      <div class="gifts__more">
+        <button class="btn btn--outline" id="giftsMore" type="button">Ver todos os presentes</button>
+      </div>
+
+      <div class="gifts__extra" data-anim>
+        <span class="gifts__extra-icon"><svg><use href="#i-gift"/></svg></span>
+        <p>O pagamento é feito com segurança pelo <strong>MyWishlist</strong>, no Pix ou no cartão, e vai direto para os noivos. Lá você também pode deixar uma mensagem pra eles.</p>
+        <a class="btn btn--olive btn--icon" id="btnLista" target="_blank" rel="noopener">Abrir lista completa<svg><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
 
   <!-- RSVP -->
-  <section class="section" id="rsvp">
+  <section class="section section--rsvp" id="rsvp">
     <div class="container container--narrow">
-      <p class="eyebrow">RSVP</p>
-      <h2 class="title">Confirme sua presença</h2>
-      <p class="lead" id="rsvpPrazo">Pedimos que confirme o quanto antes. Isso ajuda muito na organização.</p>
+      <p class="eyebrow" data-anim>RSVP</p>
+      <h2 class="title" data-anim>Confirme sua presença</h2>
+      <svg class="flourish" viewBox="0 0 240 24" aria-hidden="true" data-anim><path d="M2 12c30 0 40-10 60-10s25 18 58 10 30-10 58-10 30 10 60 10"/><circle cx="120" cy="12" r="3"/></svg>
+      <p class="lead" id="rsvpPrazo" data-anim>Pedimos que confirme o quanto antes. Isso ajuda muito na organização.</p>
 
-      <form class="form" id="rsvpForm" novalidate>
-        <div class="form__field">
-          <label for="nome">Nome completo</label>
-          <input type="text" id="nome" name="nome" autocomplete="name" required placeholder="Como está no convite">
+      <div class="rsvp-card" data-anim>
+        <form class="form" id="rsvpForm" novalidate>
+          <div class="form__field">
+            <label for="nome">Nome completo</label>
+            <div class="input-icon">
+              <svg><use href="#i-user"/></svg>
+              <input type="text" id="nome" name="nome" autocomplete="name" required maxlength="120" placeholder="Como está no convite">
+            </div>
+          </div>
+          <div class="form__field">
+            <label for="telefone">Telefone / WhatsApp</label>
+            <div class="input-icon">
+              <svg><use href="#i-phone"/></svg>
+              <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="numeric" required placeholder="(43) 99999-9999">
+            </div>
+          </div>
+          <fieldset class="form__field">
+            <legend>Você vai?</legend>
+            <div class="choice">
+              <label class="choice__opt">
+                <input type="radio" name="presenca" value="Sim" checked>
+                <span><svg><use href="#i-check"/></svg>Sim, estarei lá!</span>
+              </label>
+              <label class="choice__opt choice__opt--no">
+                <input type="radio" name="presenca" value="Não">
+                <span><svg><use href="#i-x"/></svg>Não poderei ir</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="form__field">
+            <label for="mensagem">Mensagem para os noivos <small>(opcional)</small></label>
+            <textarea id="mensagem" name="mensagem" rows="4" maxlength="1500" placeholder="Deixe um recadinho carinhoso pra Laís e o Vitor"></textarea>
+          </div>
+          <input type="text" name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form__hint">Cada convidado confirma o próprio nome. Se mais alguém da sua família foi convidado, é só enviar de novo com o nome da pessoa.</p>
+          <button type="submit" class="btn btn--olive btn--block btn--shine" id="rsvpSubmit">
+            <span class="btn__label">Enviar confirmação</span>
+            <span class="btn__spinner" aria-hidden="true"></span>
+          </button>
+          <p class="form__status" id="rsvpStatus" role="status"></p>
+        </form>
+
+        <div class="rsvp-done" id="rsvpDone" hidden>
+          <svg class="rsvp-done__check" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 21-23"/></svg>
+          <h3 id="rsvpDoneTitle"></h3>
+          <p id="rsvpDoneText"></p>
+          <div class="rsvp-done__actions">
+            <button class="btn btn--olive btn--icon" id="rsvpAgenda" type="button"><svg><use href="#i-cal-plus"/></svg>Salvar na agenda</button>
+            <a class="btn btn--outline btn--icon" href="#presentes"><svg><use href="#i-gift"/></svg>Ver presentes</a>
+          </div>
+          <button class="link-btn" id="rsvpOutro" type="button">Confirmar outra pessoa</button>
         </div>
-        <div class="form__field">
-          <label for="telefone">Telefone / WhatsApp</label>
-          <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="numeric" required placeholder="(43) 99999-9999">
-        </div>
-        <fieldset class="form__field form__radios">
-          <legend>Você vai?</legend>
-          <label class="radio"><input type="radio" name="presenca" value="Sim" checked><span>Sim, estarei lá! 🥂</span></label>
-          <label class="radio"><input type="radio" name="presenca" value="Não"><span>Infelizmente não poderei ir</span></label>
-        </fieldset>
-        <div class="form__field">
-          <label for="mensagem">Mensagem para os noivos <small>(opcional)</small></label>
-          <textarea id="mensagem" name="mensagem" rows="4" placeholder="Deixe um recadinho carinhoso pra Laís e o Vitor"></textarea>
-        </div>
-        <p class="form__hint">Cada convidado confirma o próprio nome. Se mais alguém da sua família foi convidado, é só enviar o formulário de novo com o nome da pessoa.</p>
-        <button type="submit" class="btn btn--olive btn--block" id="rsvpSubmit">Enviar confirmação</button>
-        <p class="form__status" id="rsvpStatus" role="status"></p>
-      </form>
+      </div>
     </div>
   </section>
+  </main>
 
   <!-- RODAPÉ -->
   <footer class="footer">
-    <svg class="footer__monograma" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#8a9a5b" stroke-width="1.2"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="82" stroke-dasharray="2 4"/></g><ellipse cx="136.3" cy="177.9" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(210.0 136.3 177.9)"/><ellipse cx="152.9" cy="167.8" rx="8" ry="3.4" fill="#748450" transform="rotate(197.0 152.9 167.8)"/><ellipse cx="166.8" cy="154.1" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(184.0 166.8 154.1)"/><ellipse cx="177.3" cy="137.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(171.0 177.3 137.7)"/><ellipse cx="183.8" cy="119.3" rx="8" ry="3.4" fill="#748450" transform="rotate(158.0 183.8 119.3)"/><ellipse cx="186.0" cy="100.0" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(145.0 186.0 100.0)"/><ellipse cx="183.8" cy="80.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(132.0 183.8 80.7)"/><ellipse cx="177.3" cy="62.3" rx="8" ry="3.4" fill="#748450" transform="rotate(119.0 177.3 62.3)"/><ellipse cx="166.8" cy="45.9" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(106.0 166.8 45.9)"/><ellipse cx="63.7" cy="177.9" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(150.0 63.7 177.9)"/><ellipse cx="47.1" cy="167.8" rx="8" ry="3.4" fill="#748450" transform="rotate(163.0 47.1 167.8)"/><ellipse cx="33.2" cy="154.1" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(176.0 33.2 154.1)"/><ellipse cx="22.7" cy="137.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(189.0 22.7 137.7)"/><ellipse cx="16.2" cy="119.3" rx="8" ry="3.4" fill="#748450" transform="rotate(202.0 16.2 119.3)"/><ellipse cx="14.0" cy="100.0" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(215.0 14.0 100.0)"/><ellipse cx="16.2" cy="80.7" rx="8" ry="3.4" fill="#5b6b3a" transform="rotate(228.0 16.2 80.7)"/><ellipse cx="22.7" cy="62.3" rx="8" ry="3.4" fill="#748450" transform="rotate(241.0 22.7 62.3)"/><ellipse cx="33.2" cy="45.9" rx="8" ry="3.4" fill="#8a9a5b" transform="rotate(254.0 33.2 45.9)"/><circle cx="100" cy="186" r="5" fill="#e07a5f"/><circle cx="91" cy="184" r="3" fill="#f2b134"/><circle cx="109" cy="184" r="3" fill="#e88aa0"/><text class="mono-letter" x="50" y="124" font-family="Great Vibes, cursive" font-size="74">L</text><text class="mono-amp" x="101" y="112" font-family="Cormorant Garamond, serif" font-style="italic" font-size="26" text-anchor="middle">&amp;</text><text class="mono-letter" x="116" y="124" font-family="Great Vibes, cursive" font-size="74">V</text></svg>
+    <svg class="footer__monograma" aria-hidden="true"><use href="#mono"/></svg>
     <p class="footer__names">Laís & Vitor</p>
     <p>24 de abril de 2027 · Cambé, PR</p>
     <p class="footer__small">Feito com carinho pra quem faz parte da nossa história.</p>
   </footer>
 
-  <!-- MODAL PIX -->
-  <div class="modal" id="pixModal" hidden>
-    <div class="modal__backdrop" data-close></div>
-    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="pixTitle">
-      <button class="modal__close" data-close aria-label="Fechar">×</button>
-      <div class="modal__emoji" id="pixEmoji"></div>
-      <h3 id="pixTitle"></h3>
-      <p class="modal__valor" id="pixValor"></p>
+  <!-- Botão flutuante (celular) -->
+  <a href="#rsvp" class="fab" id="fab"><svg><use href="#i-heart"/></svg>Confirmar presença</a>
 
-      <div id="pixValorLivre" class="form__field" hidden>
-        <label for="valorLivre">Quanto você quer dar?</label>
-        <input type="text" id="valorLivre" inputmode="decimal" placeholder="R$ 0,00">
-      </div>
-
-      <div id="pixConteudo">
-        <div class="modal__qr" id="pixQr"></div>
-        <p class="modal__hint">Aponte a câmera do app do seu banco para o QR Code, ou copie o código abaixo e use a opção <strong>Pix Copia e Cola</strong>.</p>
-        <textarea class="modal__code" id="pixCode" readonly rows="3"></textarea>
-        <button class="btn btn--olive btn--block" id="pixCopy" type="button">Copiar código Pix</button>
-      </div>
-      <p class="modal__aviso" id="pixAviso" hidden>A chave Pix dos noivos será adicionada em breve. Enquanto isso, você pode usar a <a id="pixListaLink" target="_blank" rel="noopener">lista de presentes</a>.</p>
-      <p class="modal__thanks">Muito obrigado pelo carinho! 💚</p>
-    </div>
-  </div>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
   <script src="js/config.js"></script>
-  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/presentes.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

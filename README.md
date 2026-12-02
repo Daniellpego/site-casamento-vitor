@@ -1,48 +1,57 @@
 # Site de casamento · Laís & Vitor
 
-Site estático (HTML, CSS e JavaScript puro, sem build) para o casamento de Laís e Vitor,
-24 de abril de 2027, na Chácara Fênix, em Cambé - PR.
+Site do casamento de Laís e Vitor, 24 de abril de 2027, na Chácara Fênix, em Cambé - PR.
+Publicado na Vercel: https://casamento-lais-e-vitor.vercel.app
 
-## Seções
+## O que tem
 
-- **Início**: monograma, nomes, data e contagem regressiva
-- **Nossa história**: linha do tempo de 2017 até o casamento
-- **Galeria**: aparece automaticamente quando houver fotos cadastradas
-- **Onde e quando**: horário, endereço, mapa, botões para Google Maps, Waze e "Salvar na agenda"
-- **Dicas para os convidados**: chegada, estacionamento, convite individual e cores reservadas
-- **Presentes**: cotas pagas via Pix (QR Code e "Copia e Cola" gerados no próprio site) e link para a lista no MyWishlist
-- **Confirme sua presença**: nome, telefone, se vai ou não, e mensagem para os noivos
+- **Abertura com envelope**: o convidado toca no selo de cera e o convite abre (aparece uma vez por visita, com opção de pular)
+- **Início**: pétalas caindo, nomes animados letra a letra e contagem regressiva
+- **Nossa história**: linha do tempo que se desenha conforme a pessoa rola a página
+- **Onde e quando**: horário, endereço, mapa, Google Maps, Waze e "Salvar na agenda"
+- **Dicas**: chegada, estacionamento, convite individual e cores reservadas
+- **Presentes**: os presentes reais da lista do MyWishlist, com foto, valor da cota e filtros. Cada card abre direto a cota no MyWishlist, que cuida do pagamento (Pix ou cartão)
+- **Confirmação de presença**: grava num armazenamento **privado** da Vercel (Vercel Blob) e mostra uma tela de sucesso com confete
+- **Painel dos noivos** em `/painel`: lista de confirmações com busca, filtros, contadores, link pro WhatsApp de cada convidado, remoção e download em planilha (CSV, abre no Excel)
 
-## O que falta preencher
+## Configuração
 
-Tudo fica em [`js/config.js`](js/config.js):
-
-| Campo | O que é |
+| Onde | O quê |
 | --- | --- |
-| `pix.chave` | Chave Pix dos noivos. Enquanto estiver vazia, as cotas mostram um aviso e o link da lista. |
-| `pix.nomeRecebedor` / `pix.cidade` | Nome e cidade do titular da conta (aparecem no app do banco) |
-| `rsvp.whatsapp` | Número que recebe as confirmações (ex.: `5543999999999`) |
-| `rsvp.prazo` | Data limite para confirmar, no formato `2027-03-24` |
-| `rsvp.planilhaEndpoint` | Opcional: grava as confirmações numa planilha do Google ([como configurar](apps-script/README.md)) |
-| `cotas` | Lista de cotas de presente (nome, descrição, valor) |
-| `fotos` | Fotos do casal para a galeria (coloque os arquivos em `img/fotos/`) |
+| `js/config.js` → `rsvp.prazo` | Data limite para confirmar (`2027-03-24`) |
+| `js/config.js` → `rsvp.whatsappReserva` | Opcional: número dos noivos, usado só se o servidor falhar |
+| `js/config.js` → `fotos` | Fotos do casal para a galeria (arquivos em `img/fotos/`) |
+| Vercel → Environment Variables → `PAINEL_SENHA` | Senha do painel dos noivos |
+| Vercel → Storage | Blob store **privado** conectado ao projeto (cria `BLOB_READ_WRITE_TOKEN`) |
 
-## Ver no computador
+## Atualizar os presentes
 
-Basta abrir o `index.html` no navegador.
+Quando os noivos mexerem na lista do MyWishlist:
+
+```bash
+python3 scripts/atualizar_presentes.py
+```
+
+O script baixa a lista pública, atualiza `js/presentes.js` e as fotos em `img/presentes/`. Depois é só publicar de novo.
+
+## Estrutura
+
+```
+index.html            site
+painel.html           painel dos noivos
+api/rsvp.js           recebe confirmações (Vercel Function)
+api/painel.js         lista/remove confirmações, protegido por senha
+js/config.js          configurações
+js/presentes.js       presentes (gerado pelo script)
+scripts/              script de atualização dos presentes
+```
 
 ## Publicar
 
-Funciona em qualquer hospedagem de site estático:
-
-- **Vercel**: importe o repositório em vercel.com, sem configurar nada (framework "Other").
-- **GitHub Pages**: Settings > Pages > Deploy from branch > `main` / raiz.
-
-Depois de publicar com o domínio definitivo, troque `img/og-image.jpg` na tag
-`og:image` do `index.html` pelo endereço completo
-(ex.: `https://casamentolaisevitor.com/img/og-image.jpg`) para a prévia aparecer certinho no WhatsApp.
+```bash
+vercel deploy --prod
+```
 
 ## Créditos
 
-- Geração de QR Code: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (licença MIT), em `js/vendor/`.
-- Fontes: Great Vibes, Cormorant Garamond e Jost (Google Fonts).
+Fontes Great Vibes, Cormorant Garamond e Jost (Google Fonts). Ícones desenhados para o site.

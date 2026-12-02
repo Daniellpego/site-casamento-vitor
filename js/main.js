@@ -1,20 +1,87 @@
 (function () {
   "use strict";
   var C = window.SITE_CONFIG;
+  var PRESENTES = window.PRESENTES || [];
   var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var reduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  var brl0 = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+
+  /* ---------- Letras do nome (animação) ---------- */
+  var idx = 0;
+  $$(".split").forEach(function (el) {
+    var txt = el.textContent;
+    el.textContent = "";
+    el.setAttribute("aria-hidden", "true");
+    Array.from(txt).forEach(function (ch) {
+      var s = document.createElement("span");
+      s.className = "ch";
+      s.textContent = ch;
+      s.style.setProperty("--i", idx++);
+      el.appendChild(s);
+    });
+  });
+
+  /* ---------- Abertura (envelope) ---------- */
+  var intro = $("#intro");
+  var envelope = $("#envelope");
+  var comecou = false;
+  function iniciar() {
+    if (comecou) return;
+    comecou = true;
+    document.body.classList.remove("no-scroll");
+    document.documentElement.classList.add("is-ready");
+    iniciarPetalas();
+  }
+  function abrirConvite(rapido) {
+    try { sessionStorage.setItem("convite-aberto", "1"); } catch (e) {}
+    if (rapido) {
+      intro.classList.add("intro--gone");
+      iniciar();
+      return;
+    }
+    envelope.classList.add("is-open");
+    envelope.disabled = true;
+    setTimeout(function () { confete(80, true); }, 700);
+    setTimeout(function () { intro.classList.add("intro--gone"); iniciar(); }, 1700);
+  }
+  var jaAbriu = false;
+  try { jaAbriu = sessionStorage.getItem("convite-aberto") === "1"; } catch (e) {}
+  if (jaAbriu || reduzido || location.hash.length > 1) {
+    intro.remove();
+    iniciar();
+  } else {
+    document.body.classList.add("no-scroll");
+    envelope.addEventListener("click", function () { abrirConvite(false); });
+    $("#introSkip").addEventListener("click", function () { abrirConvite(true); });
+    document.addEventListener("keydown", function esc(e) {
+      if (e.key === "Escape") { abrirConvite(true); document.removeEventListener("keydown", esc); }
+    });
+  }
 
   /* ---------- Navegação ---------- */
   var nav = $("#nav");
   var toggle = $("#navToggle");
-  function onScroll() { nav.classList.toggle("nav--solid", window.scrollY > 60); }
+  var fab = $("#fab");
+  var ultimoY = 0;
+  function onScroll() {
+    var y = window.scrollY;
+    nav.classList.toggle("nav--solid", y > 60);
+    nav.classList.toggle("nav--hidden", y > 400 && y > ultimoY + 4 && !nav.classList.contains("nav--open"));
+    if (y < ultimoY - 4) nav.classList.remove("nav--hidden");
+    ultimoY = y;
+    var rsvp = $("#rsvp").getBoundingClientRect();
+    fab.classList.toggle("is-visible", y > window.innerHeight * 0.8 && (rsvp.top > window.innerHeight || rsvp.bottom < 0));
+    atualizarTimeline();
+  }
   window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
   toggle.addEventListener("click", function () {
     var open = nav.classList.toggle("nav--open");
     toggle.setAttribute("aria-expanded", open);
     document.body.classList.toggle("no-scroll", open);
   });
-  document.querySelectorAll("#navMenu a").forEach(function (a) {
+  $$("#navMenu a").forEach(function (a) {
     a.addEventListener("click", function () {
       nav.classList.remove("nav--open");
       toggle.setAttribute("aria-expanded", "false");
@@ -25,30 +92,114 @@
   /* ---------- Contagem regressiva ---------- */
   var alvo = new Date(C.dataCasamento).getTime();
   var cd = {};
-  document.querySelectorAll("[data-cd]").forEach(function (el) { cd[el.dataset.cd] = el; });
+  $$("[data-cd]").forEach(function (el) { cd[el.dataset.cd] = el; });
   function pad(n) { return String(n).padStart(2, "0"); }
+  function setCd(el, v) {
+    if (el.textContent === String(v)) return;
+    el.textContent = v;
+    el.classList.remove("tick");
+    void el.offsetWidth;
+    el.classList.add("tick");
+  }
   function tick() {
     var diff = alvo - Date.now();
     if (diff <= 0) {
-      $("#countdown").innerHTML = '<p class="hero__date" style="letter-spacing:.1em">É hoje! 💍</p>';
+      $("#countdown").innerHTML = '<p class="hero__date" style="letter-spacing:.1em">É hoje!</p>';
       return;
     }
-    cd.dias.textContent = Math.floor(diff / 864e5);
-    cd.horas.textContent = pad(Math.floor(diff / 36e5) % 24);
-    cd.min.textContent = pad(Math.floor(diff / 6e4) % 60);
-    cd.seg.textContent = pad(Math.floor(diff / 1e3) % 60);
+    setCd(cd.dias, Math.floor(diff / 864e5));
+    setCd(cd.horas, pad(Math.floor(diff / 36e5) % 24));
+    setCd(cd.min, pad(Math.floor(diff / 6e4) % 60));
+    setCd(cd.seg, pad(Math.floor(diff / 1e3) % 60));
     setTimeout(tick, 1000);
   }
   tick();
 
-  /* ---------- Local / mapa ---------- */
+  /* ---------- Pétalas caindo ---------- */
+  function iniciarPetalas() {
+    var canvas = $("#petals");
+    if (!canvas || reduzido) return;
+    var ctx = canvas.getContext("2d");
+    var cores = ["#e07a5f", "#f2b134", "#e88aa0", "#9b7fc2", "#f4a259", "#faf6ee"];
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w, h, petalas = [], visivel = true;
+    function tamanho() {
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function nova(topo) {
+      return {
+        x: Math.random() * w, y: topo ? -20 : Math.random() * h,
+        r: 4 + Math.random() * 6, vy: 0.4 + Math.random() * 0.9, vx: -0.3 + Math.random() * 0.6,
+        rot: Math.random() * Math.PI, vr: -0.02 + Math.random() * 0.04, osc: Math.random() * 6.28,
+        cor: cores[(Math.random() * cores.length) | 0], a: 0.55 + Math.random() * 0.4,
+      };
+    }
+    tamanho();
+    var qtd = w < 600 ? 22 : 40;
+    for (var i = 0; i < qtd; i++) petalas.push(nova(false));
+    window.addEventListener("resize", tamanho);
+    new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; if (visivel) requestAnimationFrame(loop); }).observe(canvas);
+    function loop() {
+      if (!visivel) return;
+      ctx.clearRect(0, 0, w, h);
+      petalas.forEach(function (p, i) {
+        p.osc += 0.02; p.y += p.vy; p.x += p.vx + Math.sin(p.osc) * 0.5; p.rot += p.vr;
+        if (p.y > h + 20) petalas[i] = nova(true);
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.abs(Math.cos(p.osc)) * 0.6 + 0.4);
+        ctx.globalAlpha = p.a; ctx.fillStyle = p.cor;
+        ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- Confete ---------- */
+  function confete(qtd, centro) {
+    if (reduzido) return;
+    var canvas = $("#confetti");
+    var ctx = canvas.getContext("2d");
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = canvas.width = innerWidth * dpr, h = canvas.height = innerHeight * dpr;
+    var cores = ["#e07a5f", "#f2b134", "#e88aa0", "#9b7fc2", "#8a9a5b", "#faf6ee"];
+    var ps = [];
+    for (var i = 0; i < (qtd || 150); i++) {
+      var ang = centro ? Math.random() * Math.PI * 2 : -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
+      var vel = (centro ? 6 : 12) + Math.random() * (centro ? 8 : 10);
+      ps.push({
+        x: centro ? w / 2 : w * (0.2 + Math.random() * 0.6), y: centro ? h * 0.45 : h,
+        vx: Math.cos(ang) * vel * dpr, vy: Math.sin(ang) * vel * dpr,
+        s: (5 + Math.random() * 6) * dpr, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3,
+        cor: cores[(Math.random() * cores.length) | 0], forma: Math.random() > 0.5,
+      });
+    }
+    var t0 = performance.now();
+    (function loop(t) {
+      var vida = (t - t0) / 1000;
+      ctx.clearRect(0, 0, w, h);
+      ps.forEach(function (p) {
+        p.vy += 0.35 * dpr; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, 1 - vida / 3.2); ctx.fillStyle = p.cor;
+        if (p.forma) ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+        else { ctx.beginPath(); ctx.arc(0, 0, p.s / 2.4, 0, 6.28); ctx.fill(); }
+        ctx.restore();
+      });
+      if (vida < 3.3) requestAnimationFrame(loop); else ctx.clearRect(0, 0, w, h);
+    })(t0);
+  }
+
+  /* ---------- Local / mapa / agenda ---------- */
   var busca = encodeURIComponent(C.local.nome + ", " + C.local.endereco);
   $("#mapa").src = "https://www.google.com/maps?q=" + busca + "&output=embed";
   $("#btnMaps").href = "https://www.google.com/maps/search/?api=1&query=" + busca;
   $("#btnWaze").href = "https://waze.com/ul?q=" + encodeURIComponent(C.local.endereco) + "&navigate=yes";
 
-  // Arquivo .ics para salvar na agenda
-  $("#btnAgenda").addEventListener("click", function () {
+  function salvarAgenda() {
     var ini = new Date(C.dataCasamento);
     var fim = new Date(ini.getTime() + 7 * 36e5);
     function fmt(d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
@@ -59,7 +210,7 @@
       "DTSTAMP:" + fmt(new Date()),
       "DTSTART:" + fmt(ini),
       "DTEND:" + fmt(fim),
-      "SUMMARY:Casamento Laís & Vitor 💍",
+      "SUMMARY:Casamento Laís & Vitor",
       "DESCRIPTION:Cerimônia às 17h. Chegue até as 16h30!",
       "LOCATION:" + C.local.nome + " - " + C.local.endereco.replace(/,/g, "\\,"),
       "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Amanhã é o casamento da Laís e do Vitor!", "END:VALARM",
@@ -69,7 +220,9 @@
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
     a.download = "casamento-lais-e-vitor.ics";
     document.body.appendChild(a); a.click(); a.remove();
-  });
+  }
+  $("#btnAgenda").addEventListener("click", salvarAgenda);
+  $("#rsvpAgenda").addEventListener("click", salvarAgenda);
 
   /* ---------- Galeria ---------- */
   if (C.fotos && C.fotos.length) {
@@ -82,111 +235,61 @@
     $("#galeria").hidden = false;
   }
 
-  /* ---------- Presentes / Pix ---------- */
-  var brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  /* ---------- Presentes ---------- */
+  var CATS = {
+    casa: { nome: "Casa nova", icone: "i-home" },
+    lua: { nome: "Lua de mel", icone: "i-plane" },
+    divertidos: { nome: "Divertido", icone: "i-smile" },
+    livre: { nome: "Valor livre", icone: "i-coins" },
+  };
   var giftsEl = $("#gifts");
-  C.cotas.forEach(function (c, i) {
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "gift reveal";
-    b.innerHTML =
-      '<span class="gift__emoji" aria-hidden="true">' + c.emoji + "</span>" +
-      "<h3></h3><p></p>" +
-      '<span class="gift__valor">' + (c.valor ? brl.format(c.valor) : "Você escolhe") + "</span>" +
-      '<span class="gift__cta">Presentear</span>';
-    b.querySelector("h3").textContent = c.titulo;
-    b.querySelector("p").textContent = c.descricao;
-    b.addEventListener("click", function () { abrirPix(i); });
-    giftsEl.appendChild(b);
+  var btnMais = $("#giftsMore");
+  var filtro = "todos";
+  var mostrarTodos = false;
+  $("#btnLista").href = C.listaPresentes;
+
+  function cardPresente(p, i) {
+    var a = document.createElement("a");
+    a.className = "gift";
+    a.href = p.link;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.style.setProperty("--i", i);
+    var cat = CATS[p.categoria] || CATS.casa;
+    var cotas = p.total > p.cota ? Math.round(p.total / p.cota) : 1;
+    a.innerHTML =
+      '<div class="gift__img"><img loading="lazy" alt=""><span class="gift__tag"><svg><use href="#' + cat.icone + '"/></svg>' + cat.nome + "</span></div>" +
+      '<div class="gift__body"><h3></h3>' +
+      '<div class="gift__price"><span class="gift__cota">' + brl.format(p.cota) + (cotas > 1 ? "<small>/cota</small>" : "") + "</span>" +
+      (cotas > 1 ? '<span class="gift__total">' + cotas + " cotas · " + brl0.format(p.total) + "</span>" : "") + "</div>" +
+      '<span class="gift__cta">Quero presentear<svg><use href="#i-arrow"/></svg></span></div>';
+    a.querySelector("img").src = p.img;
+    a.querySelector("h3").textContent = p.titulo;
+    a.setAttribute("aria-label", "Presentear: " + p.titulo + ", " + brl.format(p.cota) + (cotas > 1 ? " por cota" : "") + " (abre o MyWishlist)");
+    return a;
+  }
+
+  function renderPresentes() {
+    var lista = PRESENTES.filter(function (p) { return filtro === "todos" || p.categoria === filtro; });
+    var limite = mostrarTodos || filtro !== "todos" ? lista.length : C.presentesIniciais;
+    giftsEl.innerHTML = "";
+    lista.slice(0, limite).forEach(function (p, i) { giftsEl.appendChild(cardPresente(p, i % 12)); });
+    btnMais.parentElement.hidden = lista.length <= limite;
+    btnMais.textContent = "Ver todos os " + lista.length + " presentes";
+  }
+  $$("#giftFilters .chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      filtro = chip.dataset.cat;
+      $$("#giftFilters .chip").forEach(function (c) {
+        var ativo = c === chip;
+        c.classList.toggle("is-active", ativo);
+        c.setAttribute("aria-pressed", ativo);
+      });
+      renderPresentes();
+    });
   });
-  $("#btnLista").href = C.listaExterna;
-  $("#pixListaLink").href = C.listaExterna;
-
-  // Gera o "Pix Copia e Cola" (padrão EMV / BR Code do Banco Central)
-  function semAcento(s, max) {
-    return s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9 ]/g, "").toUpperCase().slice(0, max);
-  }
-  function campo(id, valor) { return id + String(valor.length).padStart(2, "0") + valor; }
-  function crc16(str) {
-    var crc = 0xffff;
-    for (var i = 0; i < str.length; i++) {
-      crc ^= str.charCodeAt(i) << 8;
-      for (var j = 0; j < 8; j++) crc = crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1;
-    }
-    return (crc & 0xffff).toString(16).toUpperCase().padStart(4, "0");
-  }
-  function gerarPix(valor, descricao) {
-    var conta = campo("00", "br.gov.bcb.pix") + campo("01", C.pix.chave.trim());
-    if (descricao) conta += campo("02", semAcento(descricao, 40));
-    var p =
-      campo("00", "01") +
-      campo("26", conta) +
-      campo("52", "0000") +
-      campo("53", "986") +
-      (valor ? campo("54", valor.toFixed(2)) : "") +
-      campo("58", "BR") +
-      campo("59", semAcento(C.pix.nomeRecebedor, 25)) +
-      campo("60", semAcento(C.pix.cidade, 15)) +
-      campo("62", campo("05", "***")) +
-      "6304";
-    return p + crc16(p);
-  }
-
-  var modal = $("#pixModal");
-  var cotaAtual = null;
-  var ultimoFoco = null;
-
-  function renderPix(valor) {
-    var code = gerarPix(valor, "Casamento Lais e Vitor");
-    $("#pixCode").value = code;
-    var qr = qrcode(0, "M");
-    qr.addData(code);
-    qr.make();
-    $("#pixQr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-  }
-
-  function abrirPix(i) {
-    cotaAtual = C.cotas[i];
-    ultimoFoco = document.activeElement;
-    $("#pixEmoji").textContent = cotaAtual.emoji;
-    $("#pixTitle").textContent = cotaAtual.titulo;
-    $("#pixValor").textContent = cotaAtual.valor ? brl.format(cotaAtual.valor) : "";
-    var temChave = !!(C.pix.chave && C.pix.chave.trim());
-    $("#pixAviso").hidden = temChave;
-    $("#pixConteudo").hidden = !temChave;
-    $("#pixValorLivre").hidden = !temChave || !!cotaAtual.valor;
-    $("#pixCopy").textContent = "Copiar código Pix";
-    if (temChave) {
-      $("#valorLivre").value = "";
-      renderPix(cotaAtual.valor);
-    }
-    modal.hidden = false;
-    document.body.classList.add("no-scroll");
-    $(".modal__close", modal).focus();
-  }
-  function fecharPix() {
-    modal.hidden = true;
-    document.body.classList.remove("no-scroll");
-    if (ultimoFoco) ultimoFoco.focus();
-  }
-  modal.addEventListener("click", function (e) { if (e.target.hasAttribute("data-close")) fecharPix(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) fecharPix(); });
-
-  $("#valorLivre").addEventListener("input", function (e) {
-    var digitos = e.target.value.replace(/\D/g, "").slice(0, 9);
-    var v = digitos ? parseInt(digitos, 10) / 100 : 0;
-    e.target.value = v ? brl.format(v) : "";
-    renderPix(v || null);
-  });
-
-  $("#pixCopy").addEventListener("click", function () {
-    var t = $("#pixCode");
-    var btn = this;
-    function ok() { btn.textContent = "Copiado! ✓"; setTimeout(function () { btn.textContent = "Copiar código Pix"; }, 2500); }
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(t.value).then(ok, function () { t.select(); document.execCommand("copy"); ok(); });
-    } else { t.select(); document.execCommand("copy"); ok(); }
-  });
+  btnMais.addEventListener("click", function () { mostrarTodos = true; renderPresentes(); });
+  renderPresentes();
 
   /* ---------- RSVP ---------- */
   if (C.rsvp.prazo) {
@@ -201,77 +304,131 @@
     var n = tel.value.replace(/\D/g, "").slice(0, 11);
     var f = n;
     if (n.length > 2) f = "(" + n.slice(0, 2) + ") " + n.slice(2);
-    if (n.length > 7) f = "(" + n.slice(0, 2) + ") " + n.slice(2, n.length - 4) + "-" + n.slice(-4);
+    if (n.length > 6) f = "(" + n.slice(0, 2) + ") " + n.slice(2, n.length - 4) + "-" + n.slice(-4);
     tel.value = f;
   });
 
   var form = $("#rsvpForm");
   var status = $("#rsvpStatus");
+  var btn = $("#rsvpSubmit");
   function setStatus(msg, tipo) {
     status.textContent = msg;
     status.className = "form__status" + (tipo ? " form__status--" + tipo : "");
   }
+  function invalido(el, ruim) {
+    el.classList.remove("is-invalid");
+    if (ruim) { void el.offsetWidth; el.classList.add("is-invalid"); }
+    return ruim;
+  }
+  [form.nome, form.telefone].forEach(function (el) {
+    el.addEventListener("input", function () { el.classList.remove("is-invalid"); });
+  });
+
+  function sucesso(nome, presenca) {
+    var primeiro = nome.split(" ")[0];
+    $("#rsvpDoneTitle").textContent = presenca === "Sim" ? "Até lá, " + primeiro + "!" : "Obrigado, " + primeiro + "!";
+    $("#rsvpDoneText").textContent = presenca === "Sim"
+      ? "Sua presença está confirmada. A Laís e o Vitor mal podem esperar pra celebrar com você."
+      : "Recebemos sua resposta. Vamos sentir sua falta, mas obrigado por avisar!";
+    $("#rsvpAgenda").hidden = presenca !== "Sim";
+    form.hidden = true;
+    $("#rsvpDone").hidden = false;
+    if (presenca === "Sim") confete(170, false);
+  }
+
+  function planoB(dados) {
+    if (!C.rsvp.whatsappReserva) return false;
+    var texto =
+      "*Confirmação de presença · Casamento Laís & Vitor*\n\n" +
+      "Nome: " + dados.nome + "\nTelefone: " + dados.telefone + "\nVai comparecer? " + dados.presenca +
+      (dados.mensagem ? "\n\nMensagem: " + dados.mensagem : "");
+    window.open("https://wa.me/" + C.rsvp.whatsappReserva + "?text=" + encodeURIComponent(texto), "_blank");
+    setStatus("Tivemos um problema no envio, então abrimos o WhatsApp dos noivos com sua confirmação pronta. É só tocar em enviar!", "ok");
+    return true;
+  }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var nome = form.nome.value.trim();
-    var telefone = form.telefone.value.trim();
-    var presenca = form.presenca.value;
-    var mensagem = form.mensagem.value.trim();
+    var dados = {
+      nome: form.nome.value.trim().replace(/\s+/g, " "),
+      telefone: form.telefone.value.trim(),
+      presenca: form.presenca.value,
+      mensagem: form.mensagem.value.trim(),
+      site: form.site.value,
+    };
+    if (invalido(form.nome, dados.nome.split(" ").length < 2)) { form.nome.focus(); return setStatus("Por favor, informe seu nome completo.", "erro"); }
+    if (invalido(form.telefone, dados.telefone.replace(/\D/g, "").length < 10)) { form.telefone.focus(); return setStatus("Confira o telefone com DDD.", "erro"); }
 
-    form.nome.classList.toggle("is-invalid", nome.split(/\s+/).length < 2);
-    form.telefone.classList.toggle("is-invalid", telefone.replace(/\D/g, "").length < 10);
-    if (nome.split(/\s+/).length < 2) return setStatus("Por favor, informe seu nome completo.", "erro");
-    if (telefone.replace(/\D/g, "").length < 10) return setStatus("Confira o telefone com DDD.", "erro");
+    btn.disabled = true;
+    btn.classList.add("is-loading");
+    setStatus("");
 
-    var dados = { nome: nome, telefone: telefone, presenca: presenca, mensagem: mensagem, enviadoEm: new Date().toISOString() };
-
-    if (C.rsvp.planilhaEndpoint) {
-      var btn = $("#rsvpSubmit");
-      btn.disabled = true;
-      setStatus("Enviando...");
-      fetch(C.rsvp.planilhaEndpoint, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(dados),
+    fetch(C.rsvp.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dados),
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, status: r.status, j: j }; });
       })
-        .then(function () {
-          form.reset();
-          setStatus(presenca === "Sim"
-            ? "Presença confirmada! Mal podemos esperar pra te ver lá. 💚"
-            : "Recebemos sua resposta. Vamos sentir sua falta! 💚", "ok");
-        })
-        .catch(function () { setStatus("Não foi possível enviar. Tente novamente em instantes.", "erro"); })
-        .finally(function () { btn.disabled = false; });
-      return;
-    }
-
-    if (C.rsvp.whatsapp) {
-      var texto =
-        "*Confirmação de presença · Casamento Laís & Vitor*\n\n" +
-        "Nome: " + nome + "\n" +
-        "Telefone: " + telefone + "\n" +
-        "Vai comparecer? " + presenca +
-        (mensagem ? "\n\nMensagem: " + mensagem : "");
-      window.open("https://wa.me/" + C.rsvp.whatsapp + "?text=" + encodeURIComponent(texto), "_blank");
-      setStatus("Abrimos o WhatsApp com sua confirmação. É só tocar em enviar!", "ok");
-      return;
-    }
-
-    setStatus("A confirmação de presença ainda não está disponível. Volte em breve!", "erro");
+      .then(function (res) {
+        if (res.ok) return sucesso(dados.nome, dados.presenca);
+        if (res.status === 400 && res.j.erro) return setStatus(res.j.erro, "erro");
+        if (!planoB(dados)) setStatus("Não conseguimos enviar agora. Tente de novo em instantes.", "erro");
+      })
+      .catch(function () {
+        if (!planoB(dados)) setStatus("Sem conexão no momento. Verifique sua internet e tente de novo.", "erro");
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.classList.remove("is-loading");
+      });
   });
 
-  /* ---------- Animação ao rolar ---------- */
-  document.querySelectorAll(".timeline__item, .card, .dresscode, .event, .form").forEach(function (el) { el.classList.add("reveal"); });
-  if ("IntersectionObserver" in window) {
+  $("#rsvpOutro").addEventListener("click", function () {
+    form.reset();
+    setStatus("");
+    $("#rsvpDone").hidden = true;
+    form.hidden = false;
+    form.nome.focus();
+  });
+
+  /* ---------- Animações ao rolar ---------- */
+  var timeline = $("#timeline");
+  function atualizarTimeline() {
+    var r = timeline.getBoundingClientRect();
+    var p = (window.innerHeight * 0.7 - r.top) / r.height;
+    timeline.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(3));
+  }
+
+  // pequenos atrasos em sequência para itens lado a lado
+  $$(".cards, .event__info").forEach(function (grupo) {
+    $$("[data-anim]", grupo).forEach(function (el, i) { el.style.setProperty("--d", i * 0.12 + "s"); });
+  });
+
+  var alvos = $$("[data-anim], .timeline__item");
+  if ("IntersectionObserver" in window && !reduzido) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("reveal--in"); io.unobserve(en.target); }
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    alvos.forEach(function (el) { io.observe(el); });
   } else {
-    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("reveal--in"); });
+    alvos.forEach(function (el) { el.classList.add("is-in"); });
   }
+
+  // link ativo no menu
+  var secoes = $$("main section[id]");
+  if ("IntersectionObserver" in window) {
+    var ioNav = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        $$("#navMenu a").forEach(function (a) { a.classList.toggle("is-current", a.getAttribute("href") === "#" + en.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    secoes.forEach(function (s) { ioNav.observe(s); });
+  }
+
+  onScroll();
 })();
