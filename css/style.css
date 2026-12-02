@@ -2,20 +2,20 @@
    Laís & Vitor · verde-oliva, papel e um toque de terracota
    ========================================================== */
 :root {
-  --paper: #f8f5ee;
-  --tint: #f1ece1;
-  --ink: #2a3120;
-  --muted: #6f6c60;
-  --line: rgba(47, 58, 28, .14);
-  --olive-900: #2f3a1c;
-  --olive-800: #3d4826;
-  --olive-700: #4a5530;
-  --olive-600: #5b6b3a;
-  --olive-400: #8a9a5b;
-  --olive-200: #c9d1ad;
-  --cream: #faf6ee;
-  --accent: #c0603f;
-  --accent-light: #f0b98f;
+  --paper: #F8F6F1;
+  --tint: #EFECE5;
+  --ink: #1C221D;
+  --muted: #66695F;
+  --line: rgba(44, 70, 47, .14);
+  --olive-900: #1E3221;
+  --olive-800: #263D29;
+  --olive-700: #2C462F;
+  --olive-600: #46604A;
+  --olive-400: #7B8E6E;
+  --olive-200: #C3CCB6;
+  --cream: #F8F6F1;
+  --accent: #806221;
+  --accent-light: #E2C068;
 
   --serif: "Cormorant Garamond", Georgia, serif;
   --script: "Great Vibes", cursive;
@@ -53,7 +53,7 @@ a { color: inherit; }
   line-height: 1.1; letter-spacing: -.01em; text-align: center; margin: 0 0 clamp(2.5rem, 6vw, 3.8rem);
   color: var(--olive-800);
 }
-.sec-title::after { content: ""; display: block; width: 36px; height: 1px; margin: 1.1rem auto 0; background: var(--accent); }
+.sec-title::after { content: ""; display: block; width: 36px; height: 1px; margin: 1.1rem auto 0; background: #C9A24F; }
 .sec--olive .sec-title { color: var(--cream); }
 .sec--olive .sec-title::after { background: var(--accent-light); }
 .sec-lead { text-align: center; max-width: 32rem; margin: calc(clamp(2.5rem, 6vw, 3.8rem) * -.45) auto 2.6rem; color: var(--muted); }
@@ -71,7 +71,7 @@ a { color: inherit; }
 .btn--olive:hover { background: var(--olive-900); }
 .btn--outline { background: transparent; color: var(--olive-700); border-color: var(--olive-400); }
 .btn--outline:hover { background: var(--olive-700); border-color: var(--olive-700); color: var(--cream); }
-.btn--ghost-light { color: var(--cream); border-color: rgba(250, 246, 238, .55); }
+.btn--ghost-light { color: var(--cream); border-color: rgba(248, 246, 241, .55); }
 .btn--ghost-light:hover { background: var(--cream); color: var(--olive-700); border-color: var(--cream); }
 .link-arrow {
   display: inline-flex; align-items: center; gap: .4rem; padding: 0 0 .25rem; background: none; border: 0;
@@ -88,10 +88,10 @@ a { color: inherit; }
 .nav {
   position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between;
   padding: 1.1rem clamp(1.25rem, 4vw, 3rem);
-  background: linear-gradient(rgba(47, 58, 28, .55), rgba(47, 58, 28, 0));
+  background: linear-gradient(rgba(30, 50, 33, .55), rgba(30, 50, 33, 0));
   transition: background .3s, padding .3s, box-shadow .3s, transform .35s var(--ease);
 }
-.nav--solid { background: rgba(248, 245, 238, .94); box-shadow: 0 1px 0 var(--line); padding-top: .7rem; padding-bottom: .7rem; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.nav--solid { background: rgba(248, 246, 241, .94); box-shadow: 0 1px 0 var(--line); padding-top: .7rem; padding-bottom: .7rem; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .nav--hidden { transform: translateY(-100%); }
 .nav__logo { font-family: var(--script); font-size: 1.9rem; line-height: 1; text-decoration: none; color: var(--cream); transition: color .3s; }
 .nav__logo span { font-family: var(--serif); font-style: italic; font-size: 1.1rem; margin: 0 .12rem; }
@@ -125,7 +125,7 @@ a { color: inherit; }
 .hero {
   position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; overflow: hidden;
   padding: 7rem 1.25rem 6rem; text-align: center; color: var(--cream);
-  background: radial-gradient(ellipse at 50% 40%, rgba(138, 154, 91, .28), transparent 60%), var(--olive-700);
+  background: radial-gradient(ellipse at 50% 40%, rgba(156, 174, 142, .22), transparent 60%), var(--olive-700);
 }
 .hero__flores { position: absolute; left: 50%; width: min(720px, 125%); pointer-events: none; }
 .hero__flores--top { top: -92px; transform: translateX(-50%) rotate(180deg); }
@@ -138,7 +138,7 @@ a { color: inherit; }
 .hero__date { margin: 0; font-family: var(--serif); font-size: 1.5rem; letter-spacing: .3em; }
 .hero__place { margin: .5rem 0 2.4rem; font-size: .76rem; letter-spacing: .28em; text-transform: uppercase; opacity: .8; }
 .countdown { display: flex; justify-content: center; margin: 0 0 2.6rem; }
-.countdown div { min-width: 70px; padding: 0 1rem; border-left: 1px solid rgba(250, 246, 238, .25); }
+.countdown div { min-width: 70px; padding: 0 1rem; border-left: 1px solid rgba(248, 246, 241, .25); }
 .countdown div:first-child { border-left: 0; }
 .countdown strong { display: block; font-family: var(--serif); font-size: 2rem; font-weight: 500; line-height: 1.1; }
 .countdown span { font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; opacity: .7; }
@@ -162,15 +162,15 @@ a { color: inherit; }
 
 /* ---------- Cerimônia ---------- */
 .event { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
-.facts { margin: 0; border-bottom: 1px solid rgba(250, 246, 238, .16); }
-.facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.2rem; padding: 1.25rem 0; border-top: 1px solid rgba(250, 246, 238, .16); }
+.facts { margin: 0; border-bottom: 1px solid rgba(248, 246, 241, .16); }
+.facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.2rem; padding: 1.25rem 0; border-top: 1px solid rgba(248, 246, 241, .16); }
 .facts dt { padding-top: .3rem; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--olive-200); }
 .facts dd { margin: 0; font-size: 1.08rem; line-height: 1.55; }
 .facts__arrive { display: block; font-size: .92rem; color: var(--accent-light); }
 .facts__sub { display: block; font-size: .92rem; opacity: .8; }
 .facts__note { display: block; margin-top: .35rem; font-family: var(--serif); font-style: italic; font-size: 1rem; opacity: .75; }
 .event__links { display: flex; flex-wrap: wrap; gap: 1.1rem 1.8rem; margin-top: 2rem; }
-.event__map { overflow: hidden; border-radius: 6px; background: rgba(250, 246, 238, .06); }
+.event__map { overflow: hidden; border-radius: 6px; background: rgba(248, 246, 241, .06); }
 .event__map iframe { display: block; width: 100%; aspect-ratio: 4 / 3.4; border: 0; filter: saturate(.8); }
 
 /* ---------- Para o dia ---------- */
