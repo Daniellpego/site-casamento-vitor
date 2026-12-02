@@ -48,12 +48,12 @@
   }
   var jaAbriu = false;
   try { jaAbriu = sessionStorage.getItem("convite-aberto") === "1"; } catch (e) {}
-  if (jaAbriu || reduzido || location.hash.length > 1) {
+  if (jaAbriu || location.hash.length > 1) {
     intro.remove();
     iniciar();
   } else {
     document.body.classList.add("no-scroll");
-    envelope.addEventListener("click", function () { abrirConvite(false); });
+    envelope.addEventListener("click", function () { abrirConvite(reduzido); });
     $("#introSkip").addEventListener("click", function () { abrirConvite(true); });
     document.addEventListener("keydown", function esc(e) {
       if (e.key === "Escape") { abrirConvite(true); document.removeEventListener("keydown", esc); }
